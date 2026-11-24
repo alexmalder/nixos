@@ -184,6 +184,7 @@
     qutebrowser
     floorp-bin
     obsidian
+    nb
     qjackctl
     picom
     alsa-utils
@@ -196,8 +197,9 @@
 
   fonts.packages = with pkgs; [ 
     nerd-fonts.iosevka-term
+    nerd-fonts.ubuntu-mono
     noto-fonts
-    noto-fonts-color-emoji # Optional: for color emojis
+    noto-fonts-color-emoji
   ];
 
   fonts.fontconfig = {
@@ -212,13 +214,13 @@
       lcdfilter = "default";
     };
     defaultFonts = {
-      #sansSerif = [ "IosevkaTerm NFM" ];
-      #monospace = [ "IosevkaTerm NFM" ];
-      #serif = [ "IosevkaTerm NFM" ];
-      sansSerif = [ "Noto Sans" ];
-      serif = [ "Noto Serif" ];
-      monospace = [ "Noto Sans Mono" ];
-      emoji = [ "Noto Color Emoji" ];
+      sansSerif = [ "IosevkaTerm NFM" ];
+      monospace = [ "IosevkaTerm NFM" ];
+      serif = [ "IosevkaTerm NFM" ];
+      #sansSerif = [ "Noto Sans" ];
+      #serif = [ "Noto Serif" ];
+      #monospace = [ "Noto Sans Mono" ];
+      #emoji = [ "Noto Color Emoji" ];
     };
   };
 

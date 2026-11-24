@@ -90,39 +90,26 @@ require("lazy").setup({
     "lewis6991/hover.nvim",
   },
   {
-    "mcchrish/nnn.vim"
-  },
-  {
       'MeanderingProgrammer/render-markdown.nvim',
       dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
       opts = {
         heading = {
           backgrounds = {},
         },
+        code = {
+            disable_background = true,
+        },
       },
   },
   {
-    "metalelf0/black-metal-theme-neovim",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require("black-metal").setup({
-        -- optional configuration here, e.g.:
-        trve = true, -- switch this to false if you want light variants
-        theme = "thyrfing",
-      })
-      require("black-metal").load()
-    end,
+      "water-sucks/darkrose.nvim",
+      lazy = false,
+      priority = 1000,
+      config = function()
+        vim.cmd.colorscheme("darkrose")
+      end
   },
-  --{
-  --  "kdheepak/monochrome.nvim",
-  --  dependencies = "rktjmp/lush.nvim",
-  --  lazy = false,
-  --  priority = 1000,
-  --  config = function()
-  --    vim.cmd.colorscheme('monochrome')
-  --  end
-  --},
+
   {
     "hedyhli/outline.nvim",
     config = function()

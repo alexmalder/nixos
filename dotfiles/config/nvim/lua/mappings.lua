@@ -17,8 +17,6 @@ map('n', '<space>l', ':vertical resize -15<CR>', opts)
 map('n', '<space>h', ':vertical resize +15<CR>', opts)
 map('n', '<space>j', ':resize -15<CR>', opts)
 map('n', '<space>k', ':resize +15<CR>', opts)
-map('n', '<space>n', ':NnnPicker %:p:h<CR>', opts)
---map('n', '<space>s', ':Lspsaga hover_doc<CR>', opts)
 map('n', '<space>b', ':Buffers<CR>', opts)
 map('n', 'gd', '<Cmd>lua require"telescope.builtin".lsp_definitions()<CR>', opts)
 
