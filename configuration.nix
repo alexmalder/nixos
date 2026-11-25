@@ -200,6 +200,7 @@
     nerd-fonts.ubuntu-mono
     noto-fonts
     noto-fonts-color-emoji
+    roboto-mono
   ];
 
   fonts.fontconfig = {
@@ -207,7 +208,7 @@
     antialias = true;
     hinting = {
       enable = true;
-      style = "full"; # or "medium", "full"
+      style = "slight"; # or "medium", "full"
     };
     subpixel = {
       rgba = "rgb"; # match your panel ("rgb", "bgr", "vrgb", "vbgr", or "none")

@@ -3,7 +3,7 @@ config.load_autoconfig(False)
 c.colors.webpage.darkmode.enabled = True
 
 # Define the color palette
-bg_black = "#101010"
+bg_black = "#000000"
 bg_dark = "#0a0a0a"
 bg_highlight = "#141414"
 fg_dim = "#555555"
@@ -49,9 +49,9 @@ c.colors.tabs.odd.bg = bg_black
 c.colors.tabs.even.fg = fg_dim
 c.colors.tabs.even.bg = bg_black
 c.colors.tabs.selected.odd.fg = fg_bright
-c.colors.tabs.selected.odd.bg = bg_highlight
+c.colors.tabs.selected.odd.bg = bg_black
 c.colors.tabs.selected.even.fg = fg_bright
-c.colors.tabs.selected.even.bg = bg_highlight
+c.colors.tabs.selected.even.bg = bg_black
 c.colors.tabs.pinned.odd.fg = fg_dim
 c.colors.tabs.pinned.odd.bg = bg_black
 c.colors.tabs.pinned.even.fg = fg_dim
