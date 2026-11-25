@@ -69,8 +69,8 @@ zstyle ':completion:*:approximate:*' max-errors 1 numeric
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
 
 # 5. Optional: Prompt to autocorrect mistyped commands and path arguments on Enter
-setopt CORRECT
-setopt CORRECT_ALL
+#setopt CORRECT
+#setopt CORRECT_ALL
 
 # fix ../
 
