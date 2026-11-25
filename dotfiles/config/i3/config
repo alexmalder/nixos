@@ -198,15 +198,16 @@ bar {
   #separator_symbol " "
 
   colors {
-    background #000000CC
+    background #000000E6
     statusline #666666
     separator  #00000000
     # class            border    backgr.   text
-    focused_workspace  #000000CC #000000CC #888888
-    active_workspace   #000000CC #000000CC #555555
-    inactive_workspace #000000CC #000000CC #464646
-    urgent_workspace   #1a0808CC #1a0808CC #884444
-    binding_mode       #111111CC #111111CC #777777
+    focused_workspace  #000000E6 #000000E6 #888888
+    active_workspace   #000000E6 #000000E6 #555555
+    inactive_workspace #000000E6 #000000E6 #464646
+    urgent_workspace   #1a0808E6 #1a0808E6 #884444
+    binding_mode       #111111E6 #111111E6 #777777
   }
 }
+
 
