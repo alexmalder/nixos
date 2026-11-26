@@ -16,6 +16,12 @@
     spacing:          0px;
 }
 
+configuration {
+    modi: "window,drun,run";
+    show-icons: true;
+    window-format: "{w} | {c}: {t}";
+}
+
 window {
     background-color: @bg;
     location:         south;
