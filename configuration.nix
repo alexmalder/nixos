@@ -47,8 +47,7 @@
         i3blocks
         dunst
         libnotify
-        colloid-gtk-theme
-        kanagawa-gtk-theme
+        thunar
       ];
     };
   };
