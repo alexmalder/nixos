@@ -15,16 +15,11 @@ vim.g.mapleader = " " -- Make sure to set `mapleader` before lazy so your mappin
 
 require("lazy").setup({
   "neovim/nvim-lspconfig",
-  "neovim/nvim-lspconfig",
-  "hrsh7th/cmp-nvim-lsp",
-  "hrsh7th/cmp-buffer",
-  "hrsh7th/cmp-path",
-  "hrsh7th/cmp-cmdline",
-  "hrsh7th/nvim-cmp",
-  "L3MON4D3/LuaSnip",
-  "williamboman/nvim-lsp-installer",
-  "junegunn/fzf",
-  "junegunn/fzf.vim",
+  "nvim-mini/mini.completion",
+  "nvim-mini/mini.keymap",
+  "ajeetdsouza/zoxide",
+  "jvgrootveld/telescope-zoxide",
+  "hashivim/vim-terraform",
   {
     'nvim-treesitter/nvim-treesitter',
     lazy = false,
@@ -64,14 +59,11 @@ require("lazy").setup({
       "nvim-lua/plenary.nvim" 
     }
   },
-  "ajeetdsouza/zoxide",
-  "jvgrootveld/telescope-zoxide",
   {
       'tribela/transparent.nvim',
       event = 'VimEnter',
       config = true,
   },
-  "hashivim/vim-terraform",
   {
     "NeogitOrg/neogit",
     dependencies = {
@@ -102,15 +94,6 @@ require("lazy").setup({
       },
   },
   {
-      "water-sucks/darkrose.nvim",
-      lazy = false,
-      priority = 1000,
-      config = function()
-        vim.cmd.colorscheme("darkrose")
-      end
-  },
-
-  {
     "hedyhli/outline.nvim",
     config = function()
       -- Example mapping to toggle outline
@@ -123,12 +106,12 @@ require("lazy").setup({
       }
     end,
   },
-  { 
-    'aveplen/ruscmd.nvim',
-    config = function()
-      require'ruscmd'.setup{}
-    end
-  },
+  --{ 
+  --  'aveplen/ruscmd.nvim',
+  --  config = function()
+  --    require'ruscmd'.setup{}
+  --  end
+  --},
   {
     "alexmalder/yaml.nvim",
     ft = { "yaml" }, -- optional
@@ -138,30 +121,30 @@ require("lazy").setup({
       "ibhagwan/fzf-lua" -- optional
     },
   },
-  {
-    "ray-x/go.nvim",
-    dependencies = {  -- optional packages
-      "ray-x/guihua.lua",
-      "neovim/nvim-lspconfig",
-      -- { "nvim-treesitter/nvim-treesitter", branch = 'main' } -- optional for master version
-    },
-    opts = function()
-      require("go").setup(opts)
-      local format_sync_grp = vim.api.nvim_create_augroup("GoFormat", {})
-      vim.api.nvim_create_autocmd("BufWritePre", {
-        pattern = "*.go",
-        callback = function()
-        require('go.format').goimports()
-        end,
-        group = format_sync_grp,
-      })
-      return {
-        -- lsp_keymaps = false,
-        -- other options
-      }
-    end,
-    event = {"CmdlineEnter"},
-    ft = {"go", 'gomod'},
-    build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
-  }
+  --{
+  --  "ray-x/go.nvim",
+  --  dependencies = {  -- optional packages
+  --    "ray-x/guihua.lua",
+  --    "neovim/nvim-lspconfig",
+  --    -- { "nvim-treesitter/nvim-treesitter", branch = 'main' } -- optional for master version
+  --  },
+  --  opts = function()
+  --    require("go").setup(opts)
+  --    local format_sync_grp = vim.api.nvim_create_augroup("GoFormat", {})
+  --    vim.api.nvim_create_autocmd("BufWritePre", {
+  --      pattern = "*.go",
+  --      callback = function()
+  --      require('go.format').goimports()
+  --      end,
+  --      group = format_sync_grp,
+  --    })
+  --    return {
+  --      -- lsp_keymaps = false,
+  --      -- other options
+  --    }
+  --  end,
+  --  event = {"CmdlineEnter"},
+  --  ft = {"go", 'gomod'},
+  --  build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
+  --}
 })
