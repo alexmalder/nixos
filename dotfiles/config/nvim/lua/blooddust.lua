@@ -46,8 +46,6 @@ end
 
 -- === Интерфейс (UI) ===
 hl("Normal",       { fg = c.fg, bg = c.bg })
-hl("NormalFloat",  { fg = c.fg, bg = c.bg_float })
-hl("FloatBorder",  { fg = c.border, bg = c.bg_float })
 hl("Cursor",       { fg = c.cursor_fg, bg = c.cursor })
 hl("CursorLine",   { bg = c.bg_alt })
 hl("CursorColumn", { bg = c.bg_alt })
@@ -68,13 +66,16 @@ hl("IncSearch",    { fg = c.bg, bg = c.br_red, bold = true })
 hl("CurSearch",    { fg = c.bg, bg = c.br_red, bold = true })
 hl("MatchParen",   { fg = c.br_white, bg = c.sel_bg, bold = true })
 
--- Меню автодополнения (Pmenu) и статусная строка
-hl("Pmenu",        { fg = c.fg, bg = c.black })
-hl("PmenuSel",     { fg = c.br_white, bg = c.sel_bg, bold = true })
-hl("PmenuSbar",    { bg = c.bg_alt })
-hl("PmenuThumb",   { bg = c.br_black })
-hl("StatusLine",   { fg = c.fg, bg = c.bg })
-hl("StatusLineNC", { fg = c.br_black, bg = c.bg })
+-- Меню автодополнения (Pmenu) - БЕЗ ФОНА
+hl("Pmenu",        { fg = c.fg, bg = "NONE" })
+hl("PmenuSel",     { fg = c.br_white, bg = "NONE", bold = true, underline = true })
+hl("PmenuSbar",    { bg = "NONE" })
+hl("PmenuThumb",   { bg = "NONE" })
+
+-- Статусная строка — БЕЗ ФОНА
+hl("StatusLine",   { fg = c.fg, bg = "NONE" })
+hl("StatusLineNC", { fg = c.br_black, bg = "NONE" })
+
 hl("TabLine",      { fg = c.br_black, bg = c.bg_alt })
 hl("TabLineFill",  { bg = c.bg })
 hl("TabLineSel",   { fg = c.br_white, bg = c.sel_bg, bold = true })
@@ -196,6 +197,11 @@ hl("@markup.link",        { fg = c.br_blue, underline = true })
 hl("@markup.raw",         { fg = c.green })
 hl("@markup.list",        { fg = c.red })
 
+-- === Большие попапы (LSP hover, signature help и т.д.) — БЕЗ ФОНА ===
+hl("NormalFloat",  { fg = c.fg, bg = "NONE" })
+hl("FloatBorder",  { fg = c.border, bg = "NONE" })
+hl("FloatTitle",   { fg = c.br_red, bg = "NONE", bold = true })
+
 -- === Встроенный терминал Neovim ===
 vim.g.terminal_color_0  = c.black
 vim.g.terminal_color_1  = c.red
@@ -213,4 +219,3 @@ vim.g.terminal_color_12 = c.br_blue
 vim.g.terminal_color_13 = c.br_magenta
 vim.g.terminal_color_14 = c.br_cyan
 vim.g.terminal_color_15 = c.br_white
-

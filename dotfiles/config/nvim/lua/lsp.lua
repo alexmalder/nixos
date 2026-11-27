@@ -1,89 +1,39 @@
--- LSP
-vim.o.completeopt = "menuone,noselect"
+-- 1. Setup mini.completion (and optional mini.icons / mini.snippets)
+local MiniCompletion = require('mini.completion')
 
-local cmp = require'cmp'
+MiniCompletion.setup({
+  lsp_completion = {
+    source_func = 'omnifunc',
+    auto_setup = true,
+    process_items = function(items, base)
+      -- Force case-insensitive matching by lowercasing both sides
+      local base_lower = base:lower()
+      local filtered = vim.tbl_filter(function(item)
+        local word = item.filterText or item.label or ''
+        return word:lower():find(base_lower, 1, true) ~= nil
+      end, items)
 
-cmp.setup({
-  snippet = {
-    -- REQUIRED - you must specify a snippet engine
-    expand = function(args)
-      require('luasnip').lsp_expand(args.body) -- For `luasnip` users.
+      return MiniCompletion.default_process_items(filtered, '')
     end,
   },
-  window = {
-  },
-
-
-  mapping = cmp.mapping.preset.insert({
-    ['<Tab>'] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Insert }),
-    ['<S-Tab>'] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert }),
-    ['<C-b>'] = cmp.mapping.scroll_docs(-4),
-    ['<C-f>'] = cmp.mapping.scroll_docs(4),
-    ['<C-Space>'] = cmp.mapping.complete(),
-    ['<C-e>'] = cmp.mapping.abort(),
-    ['<CR>'] = cmp.mapping.confirm({ select = true }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
-  }),
-  sources = cmp.config.sources({
-    { name = 'nvim_lsp' },
-    { name = 'luasnip' },
-  }, {
-    { name = 'buffer' },
-    { name = 'nvim_lsp_signature_help' },
-    { name = 'path' },
-  })
 })
 
--- Use buffer source for `/` and `?` (if you enabled `native_menu`, this won't work anymore).
-cmp.setup.cmdline({ '/', '?' }, {
-  mapping = cmp.mapping.preset.cmdline(),
-  sources = {
-    { name = 'buffer' }
-  }
+-- 2. Attach mini.completion's omnifunc when any LSP attaches
+vim.api.nvim_create_autocmd('LspAttach', {
+  callback = function(args)
+    vim.bo[args.buf].omnifunc = 'v:lua.MiniCompletion.completefunc_lsp'
+  end,
 })
 
--- Use cmdline & path source for ':' (if you enabled `native_menu`, this won't work anymore).
-cmp.setup.cmdline(':', {
-  mapping = cmp.mapping.preset.cmdline(),
-  sources = cmp.config.sources({
-    { name = 'path' }
-  }, {
-    { name = 'cmdline' }
-  }),
-  matching = { disallow_symbol_nonprefix_matching = false }
+-- 3. Pass mini.completion capabilities to all LSP servers
+vim.lsp.config('*', {
+  capabilities = require('mini.completion').get_lsp_capabilities(),
 })
 
--- Set up lspconfig.
-local capabilities = require('cmp_nvim_lsp').default_capabilities()
-
-vim.lsp.enable('pyright')
-vim.lsp.config('pyright', {
-  capabilities = capabilities
+-- 4. Enable the four language servers (Neovim 0.11+)
+vim.lsp.enable({
+  'yamlls',
+  'pyright',
+  'bashls',
+  'gopls',
 })
-
-vim.lsp.enable('gopls')
-vim.lsp.config('gopls', {
-  capabilities = capabilities
-})
-
-vim.lsp.enable('bashls')
-vim.lsp.config('bashls', {
-  capabilities = capabilities
-})
-
-vim.lsp.enable('yamlls')
-vim.lsp.config('yamlls', {
-  capabilities = capabilities,
-  --settings = {
-  --  yaml = {
-  --    schemas = {
-  --      ["https://raw.githubusercontent.com/OAI/OpenAPI-Specification/main/schemas/v3.0/schema.yaml"] = "/*"
-  --    }
-  --  }
-  --}
-})
-
-vim.lsp.enable('ts_ls')
-vim.lsp.config('ts_ls', {
-  capabilities = capabilities
-})
-

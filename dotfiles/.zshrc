@@ -1,21 +1,33 @@
-# ok
+# ==============================================================================
+# 1. ZINIT SETUP
+# ==============================================================================
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
-[ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
-[ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+[ ! -d "$ZINIT_HOME" ] && mkdir -p "$(dirname "$ZINIT_HOME")"
+[ ! -d "$ZINIT_HOME/.git" ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 source "${ZINIT_HOME}/zinit.zsh"
 
-# Load pure theme
-zinit ice pick"async.zsh" src"pure.zsh" # with zsh-async library that's bundled with it.
+# ==============================================================================
+# 2. PLUGINS (с оптимизацией Turbo)
+# ==============================================================================
+# Pure theme 
+zinit ice pick"async.zsh" src"pure.zsh"
 zinit light sindresorhus/pure
 
+# Autosuggestions и Syntax Highlighting
+zinit ice wait lucid
 zinit light zsh-users/zsh-autosuggestions
-#zinit light zsh-users/zsh-syntax-highlighting
+
+zinit ice wait lucid
 zinit light zdharma-continuum/fast-syntax-highlighting
 
-source <(fzf --zsh)
+# ==============================================================================
+# 3. FZF
+# ==============================================================================
+eval "$(fzf --zsh)"
 
-# setup keys
-
+# ==============================================================================
+# 4. KEYBINDINGS & ZLE
+# ==============================================================================
 bindkey '^ ' autosuggest-accept
 bindkey '^E' end-of-line
 
@@ -29,10 +41,9 @@ bindkey '^W' my-backward-delete-word
 bindkey "^[[1;5C" forward-word
 bindkey "^[[1;5D" backward-word
 
-zstyle ':completion:*' menu select
-
-# env vars and aliases
-
+# ==============================================================================
+# 5. ENV VARS & ALIASES
+# ==============================================================================
 alias vim="nvim"
 alias ff='vim $(fzf)'
 alias ls="eza"
@@ -44,60 +55,57 @@ export NNN_OPENER="nvim"
 export FZF_DEFAULT_OPTS="--color=bg+:-1,bg:-1,spinner:0,hl:51"
 export FZF_DEFAULT_COMMAND="rg --files --hidden -g !.git"
 export GOPATH="$HOME/.go"
-export PATH="$PATH:$HOME/.go/bin"
-export PATH="$PATH:$GOROOT/bin:$GOPATH/bin"
-export PATH="$PATH:$HOME/.cargo/bin"
-export PATH="$PATH:/usr/local/bin"
+export PATH="$PATH:$HOME/.go/bin:$GOROOT/bin:$GOPATH/bin:$HOME/.cargo/bin:/usr/local/bin"
 export HELM_EXPERIMENTAL_OCI="1"
 export PASSWORD_STORE_DIR="$HOME/Git/store"
 export LANG=en_US.UTF-8
 
-# setup select and autocorrect
+# ==============================================================================
+# 6. COMPLETION & AUTOCORRECT (с кэшированием!)
+# ==============================================================================
+autoload -Uz compinit
 
-# 1. Initialize the Zsh completion system
-autoload -Uz compinit && compinit
+# Файл кэша автодополнений
+local zcompdump_file="${ZDOTDIR:-$HOME}/.zcompdump"
 
-# 2. Enable completion menu selection (use arrow keys to navigate matches)
+# Компилируем файл кэша в байт-код для ускоренного чтения, если он устарел
+if [[ -s "$zcompdump_file" && (! -s "${zcompdump_file}.zwc" || "$zcompdump_file" -nt "${zcompdump_file}.zwc") ]]; then
+    zcompile "$zcompdump_file"
+fi
+
+# Re-create cache every 1200 minutes
+if [[ -s "$zcompdump_file" ]] && [[ $(find "$zcompdump_file" -mmin +1200 2>/dev/null) ]]; then
+    compinit -i
+else
+    compinit -i -C
+fi
+
 zstyle ':completion:*' menu select
-
-# 3. Configure completers: standard completion, then approximate matching (autocorrect)
 zstyle ':completion:*' completer _complete _match _approximate
 zstyle ':completion:*:match:*' original only
 zstyle ':completion:*:approximate:*' max-errors 1 numeric
-
-# 4. Allow case-insensitive, partial-word, and substring path matching
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
 
-# 5. Optional: Prompt to autocorrect mistyped commands and path arguments on Enter
-#setopt CORRECT
-#setopt CORRECT_ALL
-
-# fix ../
-
+# ==============================================================================
+# 7. MISC & FUNCTIONS
+# ==============================================================================
 setopt AUTO_CD
 
-commit() {
-  # Check if inside a git repository
+sync_nixos() {
   if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
     echo "Error: Not a git repository."
     return 1
   fi
 
-  # Prompt for commit message (Zsh read syntax)
   read "msg?Commit message: "
 
-  # Prevent empty commit messages
   if [[ -z "$msg" ]]; then
     echo "Aborted: Commit message cannot be empty."
     return 1
   fi
 
-  # Get the current branch name
   local branch=$(git branch --show-current)
 
-  # Stage, commit, and push
   git add . && \
-  git commit -m "$msg" && \
-  #git push -u origin "$branch"
+  git commit -m "$msg"
 }
-

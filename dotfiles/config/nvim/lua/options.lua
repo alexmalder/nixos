@@ -21,11 +21,5 @@ vim.opt.undoreload = 10000
 vim.opt.signcolumn = "yes"
 vim.opt.number = true
 vim.opt.termguicolors = true
-vim.o.updatetime = 250
+vim.opt.updatetime = 250
 
---vim.api.nvim_create_autocmd("BufWritePre", {
---  pattern = "*",
---  callback = function(args)
---    require("conform").format({ bufnr = args.buf })
---  end,
---})

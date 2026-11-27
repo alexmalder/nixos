@@ -17,6 +17,8 @@
       ./kubernetes-single-node.nix
       ./vector.nix
       ./gitlab-runner.nix
+      ./ui.nix
+      ./home-manager.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -28,42 +30,6 @@
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
-
-  # Enable X11 and i3
-  services.xserver = {
-    enable = true;
-    dpi = 144;
-    desktopManager.xterm.enable = false;
-    displayManager.defaultSession = "none+i3";
-    windowManager.i3 = {
-      enable = true;
-      extraPackages = with pkgs; [
-        dmenu
-        lxappearance
-        feh
-        rofi
-        i3status
-        i3lock
-        i3blocks
-        dunst
-        libnotify
-        thunar
-      ];
-    };
-  };
-
-  environment.variables = {
-    # Scales GTK 3/4 UI elements (use integer 1 or 2; 1 works well if Xft.dpi is 120-144)
-    GDK_SCALE = "1"; 
-    # Counter-scales GTK fonts so they don't double-scale with Xft.dpi
-    GDK_DPI_SCALE = "1.0"; 
-    # Scales Qt5 and Qt6 apps automatically based on Xft.dpi
-    QT_AUTO_SCREEN_SCALE_FACTOR = "1";
-    QT_ENABLE_HIGHDPI_SCALING = "1";
-    QT_SCALE_FACTOR = "1.5";
-    # Increases mouse cursor size (default is 24)
-    XCURSOR_SIZE = "32"; 
-  };
 
   # Recommended for i3blocks to find scripts in /libexec
   environment.pathsToLink = [ "/libexec" ];
@@ -104,34 +70,7 @@
     extraGroups = [ "networkmanager" "wheel" "docker" ];
   };
 
-  # Setup dotfiles via home-manager
-  home-manager.users."alexmalder" = { pkgs, ... }: {
-    home.stateVersion = "26.05";
-    xdg.configFile = {
-      "nvim" = {
-        source = ./dotfiles/config/nvim;
-        recursive = true;
-      };
-      "tmux" = {
-        source = ./dotfiles/config/tmux;
-        recursive = true;
-      };
-      "qutebrowser/config.py".source = ./dotfiles/config/qutebrowser/config.py;
-      "kitty/kitty.conf".source = ./dotfiles/config/kitty/kitty.conf;
-      "i3/config".source = ./dotfiles/config/i3/config;
-      "i3status/config".source = ./dotfiles/config/i3status/config;
-      "rofi/config.rasi".source = ./dotfiles/config/rofi/config.rasi;
-      "picom/picom.conf".source = ./dotfiles/config/picom/picom.conf;
-      "dunst/dunstrc".source = ./dotfiles/config/dunst/dunstrc;
-    };
-    home.file = {
-      ".zshrc".source = ./dotfiles/.zshrc;
-      ".local/bin" = {
-        source = ./dotfiles/bin;
-        recursive = true;
-      };
-    };
-  };
+
 
   # Install firefox.
   programs.firefox.enable = true;
@@ -202,28 +141,6 @@
     roboto-mono
   ];
 
-  fonts.fontconfig = {
-    enable = true;
-    antialias = true;
-    hinting = {
-      enable = true;
-      style = "slight"; # or "medium", "full"
-    };
-    subpixel = {
-      rgba = "rgb"; # match your panel ("rgb", "bgr", "vrgb", "vbgr", or "none")
-      lcdfilter = "default";
-    };
-    defaultFonts = {
-      sansSerif = [ "IosevkaTerm NFM" ];
-      monospace = [ "IosevkaTerm NFM" ];
-      serif = [ "IosevkaTerm NFM" ];
-      #sansSerif = [ "Noto Sans" ];
-      #serif = [ "Noto Serif" ];
-      #monospace = [ "Noto Sans Mono" ];
-      #emoji = [ "Noto Color Emoji" ];
-    };
-  };
-
   # Enable Zsh system-wide (required so NixOS registers it in /etc/shells)
   programs.zsh.enable = true;
 
@@ -265,6 +182,18 @@
   };
 
   security.pki.certificateFiles = [ ./certs/homeserver.crt ];
+
+  security.sudo.extraRules = [
+    {
+      users = [ "alexmalder" ];
+      commands = [
+        {
+          command = "ALL";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
 
   # virtualisation.docker.enable = true;
 
