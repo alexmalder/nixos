@@ -15,17 +15,11 @@ set $mod Mod4
 # is used in the bar {} block below.
 font pango:monospace 8
 
-# This font is widely installed, provides lots of unicode glyphs, right-to-left
-# text rendering and scalability on retina/hidpi displays (thanks to pango).
-#font pango:DejaVu Sans Mono 8
-
 # Start XDG autostart .desktop files using dex. See also
 # https://wiki.archlinux.org/index.php/XDG_Autostart
-#exec --no-startup-id dex --autostart --environment i3
 exec --no-startup-id feh --bg-fill $HOME/Pictures/Wallpapers/liquid-red-1.jpg
 exec --no-startup-id picom --config $HOME/.config/picom/picom.conf
 exec_always --no-startup-id killall -q dunst; dunst
-
 
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
@@ -168,7 +162,6 @@ default_floating_border none
 bindsym $mod+r mode "resize"
 
 # start dmenu (a program launcher)
-#bindsym $mod+d exec --no-startup-id dmenu_run -b -fn "IosevkaTerm NFM:size=10" -nb "#000000" -nf "#666666" -sb "#1a0808" -sf "#884444"
 bindsym $mod+d exec --no-startup-id rofi -show drun
 bindsym $mod+Tab exec rofi -show window
 

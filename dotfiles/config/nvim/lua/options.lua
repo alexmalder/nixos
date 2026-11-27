@@ -21,5 +21,16 @@ vim.opt.undoreload = 10000
 vim.opt.signcolumn = "yes"
 vim.opt.number = true
 vim.opt.termguicolors = true
-vim.opt.updatetime = 250
+vim.o.updatetime = 250
 
+--auto show diagnostic popups
+--vim.api.nvim_create_autocmd("CursorHold", {
+--  callback = function()
+--    vim.diagnostic.open_float(nil, { focus = false })
+--  end,
+--})
+--vim.api.nvim_create_autocmd('LspAttach', {
+--  callback = function(ev)
+--    vim.bo[ev.buf].omnifunc = 'v:lua.MiniCompletion.completefunc_lsp'
+--  end,
+--})

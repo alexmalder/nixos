@@ -16,7 +16,6 @@ map('n', '<space>l', ':vertical resize -15<CR>', opts)
 map('n', '<space>h', ':vertical resize +15<CR>', opts)
 map('n', '<space>j', ':resize -15<CR>', opts)
 map('n', '<space>k', ':resize +15<CR>', opts)
-map('n', '<space>b', ':Buffers<CR>', opts)
 map('n', 'gd', '<Cmd>lua require"telescope.builtin".lsp_definitions()<CR>', opts)
 
 -- zoxide
@@ -26,14 +25,7 @@ local t = function(str)
   return vim.api.nvim_replace_termcodes(str, true, true, true)
 end
 
--- mini completion
-
---local imap_expr = function(lhs, rhs)
-  --vim.keymap.set('i', lhs, rhs, { expr = true })
---end
---imap_expr('<Tab>', [[pumvisible() ? "\<C-n>" : "\<Tab>"]])
---imap_expr('<S-Tab>', [[pumvisible() ? "\<C-p>" : "\<S-Tab>"]])
-
+-- mini keymap
 local map_multistep = require('mini.keymap').map_multistep
 
 map_multistep('i', '<Tab>',   { 'pmenu_next' })
