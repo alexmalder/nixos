@@ -162,16 +162,24 @@ hl("@variable.member",    { fg = c.fg })
 
 hl("@constant",           { link = "Constant" })
 hl("@constant.builtin",   { fg = c.br_yellow, bold = true })
-hl("@module",             { fg = c.cyan })
+
+-- Модули и пакеты (context, fmt, os) — оставляем бледно-розовым (c.fg)
+hl("@module",             { fg = c.fg })
+hl("@namespace",          { fg = c.fg })
+hl("@package",            { fg = c.fg })
 
 hl("@string",             { link = "String" })
 hl("@string.escape",      { fg = c.br_cyan })
 hl("@string.regex",       { fg = c.br_yellow })
 
-hl("@function",           { link = "Function" })
+-- Функции: 
+-- определения (func myFunc) — темный синий (c.blue)
+-- вызовы (Background()) — приглушенный светло-синий (c.br_blue) для low contrast
+hl("@function",           { fg = c.blue })
 hl("@function.builtin",   { fg = c.br_blue })
-hl("@function.call",      { fg = c.blue })
+hl("@function.call",      { fg = c.br_blue }) 
 hl("@method",             { fg = c.blue })
+hl("@method.call",        { fg = c.br_blue })
 hl("@constructor",        { fg = c.br_cyan })
 
 hl("@keyword",            { link = "Keyword" })
@@ -201,6 +209,22 @@ hl("@markup.list",        { fg = c.red })
 hl("NormalFloat",  { fg = c.fg, bg = "NONE" })
 hl("FloatBorder",  { fg = c.border, bg = "NONE" })
 hl("FloatTitle",   { fg = c.br_red, bg = "NONE", bold = true })
+
+-- lsp
+
+hl("@lsp.type.interface", { fg = c.yellow })
+hl("@lsp.type.struct", { fg = c.yellow })
+hl("@lsp.type.property", { fg = c.green })
+hl("@lsp.type.function", { fg = c.blue })
+hl("@lsp.type.method", { fg = c.blue })
+hl("@lsp.type.namespace", { fg = c.cyan })
+hl("@lsp.type.package", { fg = c.cyan })
+hl("@lsp.mod.defaultLibrary", { fg = c.fg })
+--hl("@lsp.mod.declaration", { style = "bold" })
+hl("@lsp.mod.deprecated", { fg = c.red })
+hl("@lsp.type.variable", { fg = c.fg })
+hl("@lsp.type.parameter", { fg = c.orange })
+hl("@lsp.type.enumMember", { fg = c.blue })
 
 -- === Встроенный терминал Neovim ===
 vim.g.terminal_color_0  = c.black

@@ -37,3 +37,27 @@ vim.lsp.enable({
   'bashls',
   'gopls',
 })
+
+-- 5. Setup gopls
+vim.lsp.config("gopls", {
+  settings = {
+    gopls = {
+      semanticTokens = true,
+      semanticTokenTypes = {
+        string = false,
+        number = false,
+      },
+    },
+  },
+})
+
+require("lint").linters_by_ft = {
+  markdown = { "markdownlint-cli2" },
+}
+
+vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
+  pattern = "*.md",
+  callback = function()
+    require("lint").try_lint()
+  end,
+})

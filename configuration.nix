@@ -99,7 +99,6 @@
     nmap
     ncdu
     sshpass
-    gnumake
     ctop
     k9s
     net-tools
@@ -114,8 +113,11 @@
     yaml-language-server
     bash-language-server
     markdownlint-cli
+    markdownlint-cli2
     tree-sitter
     prettier
+    gcc
+    gnumake # Optional: include build tools as needed
 
     # gui apps
     kitty
@@ -128,9 +130,7 @@
     alsa-utils
     libreoffice
     telegram-desktop
-    #google-chrome
-    #ardour_8
-    #virt-manager
+    vscode
   ];
 
   fonts.packages = with pkgs; [ 
@@ -138,7 +138,7 @@
     nerd-fonts.ubuntu-mono
     noto-fonts
     noto-fonts-color-emoji
-    roboto-mono
+    googlesans-code
   ];
 
   # Enable Zsh system-wide (required so NixOS registers it in /etc/shells)

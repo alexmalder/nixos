@@ -14,16 +14,19 @@ vim.opt.rtp:prepend(lazypath)
 vim.g.mapleader = " " -- Make sure to set `mapleader` before lazy so your mappings are correct
 
 require("lazy").setup({
-  "neovim/nvim-lspconfig",
   "nvim-mini/mini.completion",
   "nvim-mini/mini.keymap",
   "ajeetdsouza/zoxide",
   "jvgrootveld/telescope-zoxide",
   "hashivim/vim-terraform",
   {
-    'nvim-treesitter/nvim-treesitter',
-    lazy = false,
-    build = ':TSUpdate'
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false, -- Recommended by nvim-treesitter for reliable startup
+    build = ":TSUpdate",
+  },
+  {
+    "neovim/nvim-lspconfig"
   },
   "nvim-telescope/telescope.nvim",
   {
@@ -33,17 +36,18 @@ require("lazy").setup({
         -- autopairs config
       }
     end
+
   },
   {
     "stevearc/conform.nvim",
     config = function()
       require("conform").setup({
         formatters_by_ft = {
-          markdown = { "prettier" }, -- or { "prettierd" } for daemon mode
+          markdown = { "prettier" },
         },
         format_on_save = {
           timeout_ms = 500,
-          lsp_format = "fallback", -- Use LSP if no formatter is found
+          lsp_format = "fallback",
         },
       })
     end,
@@ -77,9 +81,6 @@ require("lazy").setup({
   {
       'nvim-lualine/lualine.nvim',
       dependencies = { 'nvim-tree/nvim-web-devicons' },
-  },
-  {
-    "lewis6991/hover.nvim",
   },
   {
       'MeanderingProgrammer/render-markdown.nvim',
@@ -121,30 +122,22 @@ require("lazy").setup({
       "ibhagwan/fzf-lua" -- optional
     },
   },
-  --{
-  --  "ray-x/go.nvim",
-  --  dependencies = {  -- optional packages
-  --    "ray-x/guihua.lua",
-  --    "neovim/nvim-lspconfig",
-  --    -- { "nvim-treesitter/nvim-treesitter", branch = 'main' } -- optional for master version
-  --  },
-  --  opts = function()
-  --    require("go").setup(opts)
-  --    local format_sync_grp = vim.api.nvim_create_augroup("GoFormat", {})
-  --    vim.api.nvim_create_autocmd("BufWritePre", {
-  --      pattern = "*.go",
-  --      callback = function()
-  --      require('go.format').goimports()
-  --      end,
-  --      group = format_sync_grp,
-  --    })
-  --    return {
-  --      -- lsp_keymaps = false,
-  --      -- other options
-  --    }
-  --  end,
-  --  event = {"CmdlineEnter"},
-  --  ft = {"go", 'gomod'},
-  --  build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
-  --}
+  {
+    "folke/trouble.nvim",
+    opts = {
+      focus = false,
+      win = {
+        position = "bottom",
+        size = 12,
+      },
+    },
+    cmd = "Trouble",
+    keys = {
+      -- project errors
+      { "<space>t", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Workspace)" },
+      -- file errors
+      { "<space>d", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Diagnostics (Buffer)" },
+    },
+  },
+  "mfussenegger/nvim-lint"
 })
