@@ -118,18 +118,46 @@ sync_remotes() {
   gitea_prefix="https://git.homeserver.local/devopsfaith"
   workdir="$HOME/Infrastructure/git"
   gitea_origin="origin"
-  githuborigin="github"
+  github_origin="github"
 
   for project in "${local_arr[@]}"; do
-    if [[ -d "$workdir/$project" ]]; then
-      pull_gitea_cmd="git -C $workdir/$project pull $gitea_origin"
-      echo $pull_gitea_cmd
+    local repo_dir="$workdir/$project"
+    local action=""
+    local output=""
+
+    # 1. Pull or Clone from Gitea
+    if [[ -d "$repo_dir" ]]; then
+      action="pull"
+      output=$(git -C "$repo_dir" pull "$gitea_origin" 2>&1) || {
+        printf "[%-15s] ❌ Failed during %s: %s\n" "$project" "$action" "${output//$'\n'/ }"
+        continue
+      }
+
+      # Skip if already up to date (and no unpushed local commits exist)
+      if [[ "$output" == *"up to date"* ]] && [[ -z $(git -C "$repo_dir" log "$github_origin/main..main" 2>/dev/null) ]]; then
+        printf "[%-15s] ⚪ Skipped (already up to date)\n" "$project"
+        continue
+      fi
     else
-      clone_gitea_cmd="git clone $gitea_prefix/$project $workdir/$project"
-      echo $clone_gitea_cmd
+      action="clone"
+      output=$(git clone "$gitea_prefix/$project" "$repo_dir" 2>&1) || {
+        printf "[%-15s] ❌ Failed during %s: %s\n" "$project" "$action" "${output//$'\n'/ }"
+        continue
+      }
     fi
-    setup_github_remote_cmd="git -C $workdir remote add $githuborigin $github_prefix/$project"
-    push_to_github_cmd="git -C $workdir/$project push -u $githuborigin main"
-    #echo $setup_github_remote_cmd
+
+    # 2. Add GitHub remote only if it doesn't exist yet
+    if ! git -C "$repo_dir" remote get-url "$github_origin" &>/dev/null; then
+      git -C "$repo_dir" remote add "$github_origin" "$github_prefix/$project" &>/dev/null
+    fi
+
+    # 3. Push to GitHub
+    output=$(git -C "$repo_dir" push -u "$github_origin" main 2>&1) || {
+      printf "[%-15s] ❌ Failed during push: %s\n" "$project" "${output//$'\n'/ }"
+      continue
+    }
+
+    # 4. Print success summary
+    printf "[%-15s] ✅ Synced (%s -> github)\n" "$project" "$action"
   done
 }
