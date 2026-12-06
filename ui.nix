@@ -1,6 +1,10 @@
 { config, pkgs, ... }:
 
 {
+  # Recommended so GTK/Firefox apps persist settings like dialog sizes
+  programs.dconf.enable = true;
+  # Recommended for i3blocks to find scripts in /libexec
+  environment.pathsToLink = [ "/libexec" ];
   # Enable X11 and i3
   services.xserver = {
     enable = true;

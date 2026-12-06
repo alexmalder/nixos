@@ -56,4 +56,17 @@ in {
   systemd.tmpfiles.rules = [
     "d /var/openebs/local 0755 root root -"
   ];
+
+  # Build docker images with containerd (nerdctl)
+  systemd.services.buildkitd = {
+    description = "BuildKit daemon";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" "containerd.service" ];
+    requires = [ "containerd.service" ];
+    path = with pkgs; [ runc crun git cni-plugins ];
+    serviceConfig = {
+      ExecStart = "${pkgs.buildkit}/bin/buildkitd --oci-worker=false --containerd-worker=true --containerd-worker-namespace=default";
+      Restart = "always";
+    };
+  };
 }
