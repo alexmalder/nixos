@@ -45,6 +45,7 @@
     net-tools
     cliamp
     glow
+    nb
     go
     gopls 
     gotools
@@ -64,9 +65,7 @@
     # gui apps
     kitty
     qutebrowser
-    floorp-bin
     obsidian
-    nb
     qjackctl
     picom
     alsa-utils
