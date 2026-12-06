@@ -92,3 +92,11 @@ services.transmission = {
   };
 };
 ```
+
+## nerdctl
+
+Delete all unused images
+
+```nix
+sudo nerdctl image prune --all --namespace k8s.io
+```

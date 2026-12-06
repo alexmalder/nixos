@@ -1,9 +1,10 @@
 { config, pkgs, ... }:
 
 {
-  # Install firefox.
+  # Install firefox
   programs.firefox.enable = true;
 
+  # Install email client
   programs.evolution.enable = true;
 
   # Enable Zsh system-wide (required so NixOS registers it in /etc/shells)
@@ -18,57 +19,71 @@
   # Use for obsidian (and apple fonts)
   nixpkgs.config.allowUnfree = true;
 
+  # Install packages
   environment.systemPackages = with pkgs; [
+    # --- Core CLI & File Utilities ---
     git
+    wget
+    tree
+    jq
+    yq
+    lsof
+    ncdu
+    cliamp
+    glow
+    nb
+
+    # --- Terminal & Shell Enhancements ---
     vim
     neovim
     eza
     fzf
     ripgrep
-    wget
     nnn
-    dig
     tmux
-    zoxide 
+    zoxide
+
+    # --- System Monitoring & Containers ---
     htop
     btop
-    tree
-    jq
-    yq
-    lsof
-    pass
-    nmap
-    ncdu
-    sshpass
     ctop
     k9s
+
+    # --- Networking & Security ---
+    dig
+    nmap
     net-tools
-    cliamp
-    glow
-    nb
+    sshpass
+    pass
+
+    # --- Development: Languages & Build Tools ---
     go
-    gopls 
+    gopls
     gotools
-    virtualenv
-    pyright
     nodejs_26
+    virtualenv
+    gcc
+    gnumake
+
+    # --- Development: Language Servers, Linters & Formatters ---
+    pyright
     yaml-language-server
     bash-language-server
     markdownlint-cli
     markdownlint-cli2
     tree-sitter
     prettier
-    gcc
-    gnumake
-    pulseaudio
 
-    # gui apps
+    # --- Audio & Multimedia ---
+    pulseaudio
+    alsa-utils
+    qjackctl
+
+    # --- GUI & Desktop Applications ---
     kitty
     qutebrowser
     obsidian
-    qjackctl
     picom
-    alsa-utils
     libreoffice
     telegram-desktop
     vscode
