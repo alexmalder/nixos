@@ -37,4 +37,4 @@ compactor:
   delete_request_store: filesystem
 
 limits_config:
-  retention_period: 72h
+  retention_period: 21d
