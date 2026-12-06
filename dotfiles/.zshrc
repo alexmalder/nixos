@@ -110,3 +110,26 @@ commit() {
   git commit -m "$msg"
   git push -u origin ${branch}
 }
+
+sync_remotes() {
+  declare -a local_arr=("nixos" "store" "library" "kubernetes" "zmq-store" "helm-template")
+
+  github_prefix="git@github.com:alexmalder"
+  gitea_prefix="https://git.homeserver.local/devopsfaith"
+  workdir="$HOME/Infrastructure/git"
+  gitea_origin="origin"
+  githuborigin="github"
+
+  for project in "${local_arr[@]}"; do
+    if [[ -d "$workdir/$project" ]]; then
+      pull_gitea_cmd="git -C $workdir/$project pull $gitea_origin"
+      echo $pull_gitea_cmd
+    else
+      clone_gitea_cmd="git clone $gitea_prefix/$project $workdir/$project"
+      echo $clone_gitea_cmd
+    fi
+    setup_github_remote_cmd="git -C $workdir remote add $githuborigin $github_prefix/$project"
+    push_to_github_cmd="git -C $workdir/$project push -u $githuborigin main"
+    #echo $setup_github_remote_cmd
+  done
+}

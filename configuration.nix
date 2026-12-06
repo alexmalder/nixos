@@ -16,10 +16,10 @@
       ./haproxy.nix
       ./kubernetes-single-node.nix
       ./vector.nix
-      ./gitlab-runner.nix
       ./ui.nix
       ./home-manager.nix
       ./fonts.nix
+      #./gitlab-runner.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -175,4 +175,15 @@
     }
   ];
 
+  systemd.services.buildkitd = {
+    description = "BuildKit daemon";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" "containerd.service" ];
+    requires = [ "containerd.service" ];
+    path = with pkgs; [ runc crun git cni-plugins ];
+    serviceConfig = {
+      ExecStart = "${pkgs.buildkit}/bin/buildkitd --oci-worker=false --containerd-worker=true --containerd-worker-namespace=default";
+      Restart = "always";
+    };
+  };
 }
