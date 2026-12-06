@@ -7,7 +7,7 @@ ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 source "${ZINIT_HOME}/zinit.zsh"
 
 # ==============================================================================
-# 2. PLUGINS (с оптимизацией Turbo)
+# 2. PLUGINS
 # ==============================================================================
 # Pure theme 
 zinit ice pick"async.zsh" src"pure.zsh"
@@ -61,14 +61,14 @@ export PASSWORD_STORE_DIR="$HOME/Git/store"
 export LANG=en_US.UTF-8
 
 # ==============================================================================
-# 6. COMPLETION & AUTOCORRECT (с кэшированием!)
+# 6. COMPLETION & AUTOCORRECT (with cache)
 # ==============================================================================
 autoload -Uz compinit
 
-# Файл кэша автодополнений
+# Cache file
 local zcompdump_file="${ZDOTDIR:-$HOME}/.zcompdump"
 
-# Компилируем файл кэша в байт-код для ускоренного чтения, если он устарел
+## Compile this
 if [[ -s "$zcompdump_file" && (! -s "${zcompdump_file}.zwc" || "$zcompdump_file" -nt "${zcompdump_file}.zwc") ]]; then
     zcompile "$zcompdump_file"
 fi
@@ -127,8 +127,8 @@ sync_remotes() {
 
     # 1. Pull or Clone from Gitea
     if [[ -d "$repo_dir" ]]; then
-      action="pull"
-      output=$(git -C "$repo_dir" pull "$gitea_origin" 2>&1) || {
+        action="pull"
+        output=$(git -C "$repo_dir" pull "$gitea_origin" main 2>&1) || {
         printf "[%-15s] ❌ Failed during %s: %s\n" "$project" "$action" "${output//$'\n'/ }"
         continue
       }
