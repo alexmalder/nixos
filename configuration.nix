@@ -19,6 +19,7 @@
       ./gitlab-runner.nix
       ./ui.nix
       ./home-manager.nix
+      ./fonts.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -55,7 +56,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
     jack.enable = true;
   };
 
@@ -70,14 +70,13 @@
     extraGroups = [ "networkmanager" "wheel" "docker" ];
   };
 
-
-
   # Install firefox.
   programs.firefox.enable = true;
 
   programs.evolution.enable = true;
 
   # List packages installed in system profile.
+  nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
     git
     vim
@@ -95,6 +94,7 @@
     tree
     jq
     yq
+    lsof
     pass
     nmap
     ncdu
@@ -117,7 +117,8 @@
     tree-sitter
     prettier
     gcc
-    gnumake # Optional: include build tools as needed
+    gnumake
+    pulseaudio
 
     # gui apps
     kitty
@@ -131,14 +132,6 @@
     libreoffice
     telegram-desktop
     vscode
-  ];
-
-  fonts.packages = with pkgs; [ 
-    nerd-fonts.iosevka-term
-    nerd-fonts.ubuntu-mono
-    noto-fonts
-    noto-fonts-color-emoji
-    googlesans-code
   ];
 
   # Enable Zsh system-wide (required so NixOS registers it in /etc/shells)
@@ -168,19 +161,6 @@
     "flakes" 
   ];
 
-  services.transmission = {
-    enable = true;
-    package = pkgs.transmission_4;
-    user = "alexmalder"; # Defaults to "transmission"
-    group = "users";        # Defaults to "transmission"
-    downloadDirPermissions = "640"; # Optional: allows group read/write/execute
-    settings = {
-      download-dir = "/var/lib/transmission/Downloads";
-      rpc-bind-address = "127.0.0.1"; # use "0.0.0.0" for remote access
-      rpc-whitelist-enabled = true;
-    };
-  };
-
   security.pki.certificateFiles = [ ./certs/homeserver.crt ];
 
   security.sudo.extraRules = [
@@ -195,23 +175,4 @@
     }
   ];
 
-  # virtualisation.docker.enable = true;
-
-  # services.prometheus.exporters.node = {
-  #   enable = true;
-  #   port = 9000;
-  # };
-
-  # services.prometheus.exporters.systemd = {
-  #   enable = true;
-  #   port = 9558;
-  # };
-
-  # fileSystems."/var/lib/containerd" = {
-  #   device = "/dev/disk/by-uuid/74e88012-0632-4c5d-96b1-42c597c39e60";
-  #   fsType = "ext4";
-  #   options = [ "defaults" "nofail" ];
-  # };
-
-  # boot.kernelParams = [ "systemd.swap=0" ];
 }

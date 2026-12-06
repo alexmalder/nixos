@@ -1,16 +1,23 @@
-## build agenix
+## todo
+
+- [ ] blackbox with vector
+- [ ] remove easy certs
+
+## agenix - how to use
+
+### build agenix
 
 ```nix
 nix build github:ryantm/agenix --offline -o /tmp/agenix-bin
 ```
 
-## encrypt
+### encrypt
 
 ```nix
 agenix -- -e homeserver.pem.age
 ```
 
-## use in code
+### use in code
 
 ```nix
 age.secrets."homeserver.pem" = {
@@ -21,8 +28,67 @@ age.secrets."homeserver.pem" = {
 };
 ```
 
-## extract path
+### extract path
 
 ```nix
 bind 192.168.0.90:443 ssl crt ${config.age.secrets."homeserver.pem".path}
+```
+
+## may be userful
+
+### enable docker
+
+```nix
+virtualisation.docker.enable = true;
+```
+
+### install node-exporter
+
+```nix
+services.prometheus.exporters.node = {
+  enable = true;
+  port = 9000;
+};
+```
+
+### install systemd-exporter
+
+```nix
+services.prometheus.exporters.systemd = {
+  enable = true;
+  port = 9558;
+};
+```
+
+### mount disk for containerd
+
+```nix
+fileSystems."/var/lib/containerd" = {
+  device = "/dev/disk/by-uuid/74e88012-0632-4c5d-96b1-42c597c39e60";
+  fsType = "ext4";
+  options = [ "defaults" "nofail" ];
+};
+```
+
+### disable swap
+
+```nix
+boot.kernelParams = [ "systemd.swap=0" ];
+```
+
+### install transmission daemon
+
+```nix
+services.transmission = {
+  enable = true;
+  package = pkgs.transmission_4;
+  user = "alexmalder"; # Defaults to "transmission"
+  group = "users";        # Defaults to "transmission"
+  downloadDirPermissions = "640"; # Optional: allows group read/write/execute
+  settings = {
+    download-dir = "/var/lib/transmission/Downloads";
+    rpc-bind-address = "127.0.0.1"; # use "0.0.0.0" for remote access
+    rpc-whitelist-enabled = true;
+  };
+};
 ```

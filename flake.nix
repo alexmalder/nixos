@@ -9,11 +9,15 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    apple-fonts = {
+      url = "github:Lyndeno/apple-fonts.nix";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, agenix, ... }: {
+  outputs = { self, nixpkgs, home-manager, agenix, apple-fonts, ... }: {
     nixosConfigurations.devopsfaith-desktop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+      specialArgs = { inherit apple-fonts; };
       modules = [
         ./configuration.nix
         home-manager.nixosModules.home-manager

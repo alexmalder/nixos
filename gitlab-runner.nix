@@ -14,7 +14,15 @@
   ];
 
   # Enable Docker
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = true;
+    daemon.settings = {
+      registry-mirrors = [ 
+        "https://cr.yandex/mirror"
+        "https://mirror.gcr.io"
+      ];
+    };
+  };
 
   # Add gitlab-runner to the docker group (and wheel if needed)
   users.users.gitlab-runner.isSystemUser = true;
@@ -30,14 +38,19 @@
       git
       bash
     ];
+    settings = {
+      concurrent = 1;
+      check_interval = 5;
+    };
     services = {
       my-nixos-runner = {
         authenticationTokenConfigFile = config.age.secrets.gitlab-runner-token.path;
         executor = "docker";
-        dockerImage = "alpine:latest"; # Default fallback image if none is specified in .gitlab-ci.yml
+        dockerImage = "docker:29-cli";
 
-        # Bind-mount the credential files into every Docker job container
+        # Bind-mount the credential files and Docker socket into every job container
         dockerVolumes = [
+          "/var/run/docker.sock:/var/run/docker.sock"
           "/run/credentials/gitlab-runner.service/homeserver.crt:/etc/gitlab-runner/certs/homeserver.crt:ro"
           "/run/credentials/gitlab-runner.service/homeserver.key:/etc/gitlab-runner/certs/homeserver.key:ro"
         ];
@@ -56,6 +69,7 @@
 
         # Injects entries into /etc/hosts inside job containers
         dockerExtraHosts = [
+          "git.homeserver.local:192.168.0.90"
           "kubeapi.homeserver.local:192.168.0.100"
         ];
       };

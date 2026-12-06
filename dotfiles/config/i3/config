@@ -20,6 +20,7 @@ font pango:monospace 8
 exec --no-startup-id feh --bg-fill $HOME/Pictures/Wallpapers/liquid-red-1.jpg
 exec --no-startup-id picom --config $HOME/.config/picom/picom.conf
 exec_always --no-startup-id killall -q dunst; dunst
+exec_always --no-startup-id xrandr --output HDMI-0 --mode 2560x1600
 
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
@@ -34,6 +35,9 @@ floating_modifier $mod
 # move tiling windows via drag & drop by left-clicking into the title bar,
 # or left-clicking anywhere into the window while holding the floating modifier.
 tiling_drag modifier titlebar
+
+# suspend
+bindsym $mod+Shift+s exec systemctl suspend
 
 # start a terminal
 bindsym $mod+Return exec kitty
@@ -75,7 +79,7 @@ bindsym $mod+v split v
 #bindsym $mod+f fullscreen toggle
 
 # change container layout (stacked, tabbed, toggle split)
-bindsym $mod+Shift+s layout stacking
+#bindsym $mod+Shift+s layout stacking
 bindsym $mod+Shift+w layout tabbed
 bindsym $mod+Shift+e layout toggle split
 
@@ -96,6 +100,7 @@ set $ws1 "1: Browser"
 set $ws2 "2: Telegram"
 set $ws3 "3: Term"
 set $ws4 "4: Docs"
+set $ws5 "5: Code"
 
 # switch to workspace
 #bindsym $mod+1 workspace number $ws1
@@ -116,20 +121,22 @@ bindsym $mod+Shift+r restart
 
 # Unified Run-or-Raise Bindings (Workspace + Default App)
 set $ror $HOME/.local/bin/run-or-raise.sh
-bindsym $mod+w exec --no-startup-id $ror $ws1 firefox
+bindsym $mod+w exec --no-startup-id $ror $ws1 floorp
 bindsym $mod+e exec --no-startup-id $ror $ws2 Telegram telegramdesktop
 bindsym $mod+x exec --no-startup-id $ror $ws3 kitty
 bindsym $mod+4 exec --no-startup-id $ror $ws4 obsidian
 bindsym $mod+f exec --no-startup-id $ror $ws4 libreoffice
+bindsym $mod+1 exec --no-startup-id $ror $ws5 code
 
 # Keep your existing window assignments
-assign [class="(?i)firefox"] $ws1
-assign [class="(?i)floorp"] $ws1
 assign [class="(?i)qutebrowser"] $ws1
+assign [class="(?i)floorp"] $ws1
+assign [class="(?i)firefox"] $ws1
 assign [class="(?i)telegramdesktop"] $ws2
 assign [class="(?i)kitty"] $ws3
 assign [class="(?i)obsidian"] $ws4
 assign [class="(?i)libreoffice"] $ws4
+assign [class="(?i)code"] $ws5
 
 # resize window (you can also use the mouse for that)
 mode "resize" {

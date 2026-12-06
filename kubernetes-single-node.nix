@@ -29,6 +29,8 @@ in {
     apiserver = {
       securePort = kubeMasterAPIServerPort;
       advertiseAddress = kubeMasterIP;
+      # for test openebs
+      allowPrivileged = true;
     };
 
     addons.dns = {
@@ -49,4 +51,9 @@ in {
     # Highly recommended: Disable swap check if your NixOS machine uses swap
     kubelet.extraOpts = "--fail-swap-on=false";
   };
+
+  # Local pvc (openebs)
+  systemd.tmpfiles.rules = [
+    "d /var/openebs/local 0755 root root -"
+  ];
 }

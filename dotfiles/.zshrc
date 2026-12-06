@@ -91,7 +91,7 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:
 # ==============================================================================
 setopt AUTO_CD
 
-sync_nixos() {
+commit() {
   if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
     echo "Error: Not a git repository."
     return 1
@@ -108,4 +108,5 @@ sync_nixos() {
 
   git add . && \
   git commit -m "$msg"
+  git push -u origin ${branch}
 }
