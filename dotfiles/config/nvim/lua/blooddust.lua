@@ -15,7 +15,7 @@ local c = {
   sel_bg    = "#3b1c1c",
   sel_fg    = "#c4a3a3",
 
-  -- Базовая палитра (0-15)
+  -- base colors (0-15)
   black     = "#171212", -- color0
   red       = "#9e3c3c", -- color1
   green     = "#6f8769", -- color2
@@ -34,7 +34,7 @@ local c = {
   br_cyan   = "#759e9c", -- color14
   br_white  = "#c4a3a3", -- color15
 
-  -- Дополнительные оттенки для UI (плавный контраст на #000000)
+  -- advanced
   bg_alt    = "#0d0909",
   bg_float  = "#120d0d",
   border    = "#2e2020",
@@ -44,7 +44,7 @@ local hl = function(group, opts)
   vim.api.nvim_set_hl(0, group, opts)
 end
 
--- === Интерфейс (UI) ===
+-- === UI ===
 hl("Normal",       { fg = c.fg, bg = c.bg })
 hl("Cursor",       { fg = c.cursor_fg, bg = c.cursor })
 hl("CursorLine",   { bg = c.bg_alt })
@@ -58,7 +58,7 @@ hl("Folded",       { fg = c.br_black, bg = c.black })
 hl("VertSplit",    { fg = c.border, bg = c.bg })
 hl("WinSeparator", { fg = c.border, bg = c.bg })
 
--- Выделение и поиск
+-- Search and visual mode
 hl("Visual",       { fg = c.sel_fg, bg = c.sel_bg })
 hl("VisualNOS",    { fg = c.sel_fg, bg = c.sel_bg })
 hl("Search",       { fg = c.bg, bg = c.yellow })
@@ -66,13 +66,13 @@ hl("IncSearch",    { fg = c.bg, bg = c.br_red, bold = true })
 hl("CurSearch",    { fg = c.bg, bg = c.br_red, bold = true })
 hl("MatchParen",   { fg = c.br_white, bg = c.sel_bg, bold = true })
 
--- Меню автодополнения (Pmenu) - БЕЗ ФОНА
+-- Pmenu without background
 hl("Pmenu",        { fg = c.fg, bg = "NONE" })
 hl("PmenuSel",     { fg = c.br_white, bg = "NONE", bold = true, underline = true })
 hl("PmenuSbar",    { bg = "NONE" })
 hl("PmenuThumb",   { bg = "NONE" })
 
--- Статусная строка — БЕЗ ФОНА
+-- Statusline without background
 hl("StatusLine",   { fg = c.fg, bg = "NONE" })
 hl("StatusLineNC", { fg = c.br_black, bg = "NONE" })
 
@@ -81,7 +81,7 @@ hl("TabLineFill",  { bg = c.bg })
 hl("TabLineSel",   { fg = c.br_white, bg = c.sel_bg, bold = true })
 hl("WildMenu",     { fg = c.bg, bg = c.red })
 
--- Системные сообщения
+-- System messages
 hl("ErrorMsg",     { fg = c.br_red, bold = true })
 hl("WarningMsg",   { fg = c.br_yellow, bold = true })
 hl("MoreMsg",      { fg = c.green })
@@ -93,7 +93,7 @@ hl("NonText",      { fg = c.border })
 hl("SpecialKey",   { fg = c.border })
 hl("Whitespace",   { fg = c.black })
 
--- === Базовый синтаксис ===
+-- === Base syntax ===
 hl("Comment",      { fg = c.br_black, italic = true })
 hl("Constant",     { fg = c.br_yellow })
 hl("String",       { fg = c.green })
@@ -142,7 +142,7 @@ hl("DiffChange",   { fg = c.br_yellow, bg = "#1c1813" })
 hl("DiffDelete",   { fg = c.br_red, bg = "#1f1111" })
 hl("DiffText",     { fg = c.br_white, bg = "#2e2418", bold = true })
 
--- === LSP & Диагностика ===
+-- === LSP and diagnostics ===
 hl("DiagnosticError", { fg = c.br_red })
 hl("DiagnosticWarn",  { fg = c.br_yellow })
 hl("DiagnosticInfo",  { fg = c.br_blue })
@@ -163,7 +163,7 @@ hl("@variable.member",    { fg = c.fg })
 hl("@constant",           { link = "Constant" })
 hl("@constant.builtin",   { fg = c.br_yellow, bold = true })
 
--- Модули и пакеты (context, fmt, os) — оставляем бледно-розовым (c.fg)
+-- Modules and packages (context, fmt, os) based on main theme
 hl("@module",             { fg = c.fg })
 hl("@namespace",          { fg = c.fg })
 hl("@package",            { fg = c.fg })
@@ -172,9 +172,9 @@ hl("@string",             { link = "String" })
 hl("@string.escape",      { fg = c.br_cyan })
 hl("@string.regex",       { fg = c.br_yellow })
 
--- Функции: 
--- определения (func myFunc) — темный синий (c.blue)
--- вызовы (Background()) — приглушенный светло-синий (c.br_blue) для low contrast
+-- Functions: 
+-- func myFunc - c.blue
+-- calls (Background()) — c.br_blue for low contrast
 hl("@function",           { fg = c.blue })
 hl("@function.builtin",   { fg = c.br_blue })
 hl("@function.call",      { fg = c.br_blue }) 
@@ -205,7 +205,7 @@ hl("@markup.link",        { fg = c.br_blue, underline = true })
 hl("@markup.raw",         { fg = c.green })
 hl("@markup.list",        { fg = c.red })
 
--- === Большие попапы (LSP hover, signature help и т.д.) — БЕЗ ФОНА ===
+-- === Large pop-ups (LSP hover, signature help и т.д.) — without background
 hl("NormalFloat",  { fg = c.fg, bg = "NONE" })
 hl("FloatBorder",  { fg = c.border, bg = "NONE" })
 hl("FloatTitle",   { fg = c.br_red, bg = "NONE", bold = true })
@@ -226,7 +226,7 @@ hl("@lsp.type.variable", { fg = c.fg })
 hl("@lsp.type.parameter", { fg = c.orange })
 hl("@lsp.type.enumMember", { fg = c.blue })
 
--- === Встроенный терминал Neovim ===
+-- === Internal neovim terminal ===
 vim.g.terminal_color_0  = c.black
 vim.g.terminal_color_1  = c.red
 vim.g.terminal_color_2  = c.green
