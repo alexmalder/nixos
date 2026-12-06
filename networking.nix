@@ -23,6 +23,7 @@
       "argocd.homeserver.local" 
       "grafana.homeserver.local"
       "vminsert.homeserver.local"
+      "vmselect.homeserver.local"
       "kubeapi.homeserver.local"
     ];
     "192.168.0.90" = [
