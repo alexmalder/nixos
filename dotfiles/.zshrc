@@ -161,3 +161,7 @@ sync_remotes() {
     printf "[%-15s] ✅ Synced (%s -> github)\n" "$project" "$action"
   done
 }
+
+passwords() {
+  pass edit $(cd ${PASSWORD_STORE_DIR} && find . -type f ! -iname .gpg-id | grep gpg | sed 's/.gpg//g' | sed 's/\.\///g' | fzf)
+}
