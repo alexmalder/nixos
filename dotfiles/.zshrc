@@ -112,7 +112,7 @@ commit() {
 }
 
 sync_remotes() {
-  declare -a local_arr=("nixos" "store" "library" "kubernetes" "zmq-store" "helm-template")
+  declare -a local_arr=("nixos" "store" "library" "kubernetes" "zmq-store")
 
   github_prefix="git@github.com:alexmalder"
   gitea_prefix="https://git.homeserver.local/devopsfaith"

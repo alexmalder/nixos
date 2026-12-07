@@ -1,3 +1,20 @@
+## nixos kubernetes components
+
+1. etcd
+2. flannel
+3. kube-apiserver
+4. kube-certmgr-bootstrap
+5. kube-controller-mananger
+6. kube-proxy
+7. kube-scheduler
+8. kubelet
+
+### structure
+
+1. gitea (container registry, chartmuseum)
+2. loki (kubernetes logs scraped with promtail from kubernetes)
+3. vector (remote write)
+
 ## todo
 
 - [ ] blackbox with vector
