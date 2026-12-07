@@ -14,7 +14,7 @@
       #defaultSession = "none+i3";
       lightdm = {
         enable = true;
-        background = "/home/alexmalder/Pictures/Wallpapers/liquid-red-1.jpg"; # Optional display manager background
+        background = "/etc/nixos/pics/liquid-red-1.jpg"; # Optional display manager background
         greeters.gtk = {
           enable = true;
           extraConfig = ''
