@@ -116,4 +116,3 @@ c.content.blocking.hosts.lists = [
 
 c.fonts.default_family = "IosevkaTerm NFM"
 c.fonts.default_size = "11pt"
-
