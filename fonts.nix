@@ -8,6 +8,5 @@
     sf-pro-nerd
     sf-compact
     sf-mono-nerd
-    ny
   ]);
 }
