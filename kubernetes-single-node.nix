@@ -19,6 +19,11 @@ in {
     nerdctl
   ];
 
+  # 2.1. Setup cert manager
+  services.certmgr = {
+    renewInterval = "72h"; # default is 30m, why?
+  };
+
   # 3. Enable vanilla Kubernetes services
   services.kubernetes = {
     roles = [ "master" "node" ]; # Combines control plane and worker
@@ -51,6 +56,12 @@ in {
     # Highly recommended: Disable swap check if your NixOS machine uses swap
     kubelet.extraOpts = "--fail-swap-on=false";
   };
+
+  #systemd.services.etcd.serviceConfig = {
+  #  Nice = -15;
+  #  IOSchedulingClass = "realtime";
+  #  IOSchedulingPriority = 0;
+  #};
 
   # Local pvc (openebs)
   systemd.tmpfiles.rules = [

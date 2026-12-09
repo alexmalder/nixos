@@ -22,6 +22,7 @@
       ./home-manager.nix
       ./fonts.nix
       ./periphery.nix
+      ./limits.nix
       #./gitlab-runner.nix
     ];
 
@@ -45,4 +46,9 @@
   ];
 
   security.pki.certificateFiles = [ ./certs/homeserver.crt ];
+
+  services.prometheus.exporters.node = {
+    enable = true;
+    port = 9000;
+  };
 }
