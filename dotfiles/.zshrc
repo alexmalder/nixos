@@ -111,6 +111,57 @@ commit() {
   git push -u origin ${branch}
 }
 
+sync_remotes() {
+  declare -a local_arr=("nixos" "store" "library" "kubernetes" "zmq-store")
+
+  github_prefix="git@github.com:alexmalder"
+  gitea_prefix="https://git.homeserver.local/devopsfaith"
+  workdir="$HOME/Infrastructure/git"
+  gitea_origin="origin"
+  github_origin="github"
+
+  for project in "${local_arr[@]}"; do
+    local repo_dir="$workdir/$project"
+    local action=""
+    local output=""
+
+    # 1. Pull or Clone from Gitea
+    if [[ -d "$repo_dir" ]]; then
+        action="pull"
+        output=$(git -C "$repo_dir" pull "$gitea_origin" main 2>&1) || {
+        printf "[%-15s] ❌ Failed during %s: %s\n" "$project" "$action" "${output//$'\n'/ }"
+        continue
+      }
+
+      # Skip if already up to date (and no unpushed local commits exist)
+      if [[ "$output" == *"up to date"* ]] && [[ -z $(git -C "$repo_dir" log "$github_origin/main..main" 2>/dev/null) ]]; then
+        printf "[%-15s] ⚪ Skipped (already up to date)\n" "$project"
+        continue
+      fi
+    else
+      action="clone"
+      output=$(git clone "$gitea_prefix/$project" "$repo_dir" 2>&1) || {
+        printf "[%-15s] ❌ Failed during %s: %s\n" "$project" "$action" "${output//$'\n'/ }"
+        continue
+      }
+    fi
+
+    # 2. Add GitHub remote only if it doesn't exist yet
+    if ! git -C "$repo_dir" remote get-url "$github_origin" &>/dev/null; then
+      git -C "$repo_dir" remote add "$github_origin" "$github_prefix/$project" &>/dev/null
+    fi
+
+    # 3. Push to GitHub
+    output=$(git -C "$repo_dir" push -u "$github_origin" main 2>&1) || {
+      printf "[%-15s] ❌ Failed during push: %s\n" "$project" "${output//$'\n'/ }"
+      continue
+    }
+
+    # 4. Print success summary
+    printf "[%-15s] ✅ Synced (%s -> github)\n" "$project" "$action"
+  done
+}
+
 passwords() {
   pass edit $(cd ${PASSWORD_STORE_DIR} && find . -type f ! -iname .gpg-id | grep gpg | sed 's/.gpg//g' | sed 's/\.\///g' | fzf)
 }
