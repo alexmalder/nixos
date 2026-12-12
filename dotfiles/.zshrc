@@ -14,7 +14,6 @@ zinit ice pick"async.zsh" src"pure.zsh"
 zinit light sindresorhus/pure
 
 # Autosuggestions и Syntax Highlighting
-zinit ice wait lucid
 zinit light zsh-users/zsh-autosuggestions
 
 zinit ice wait lucid
@@ -55,10 +54,11 @@ export NNN_OPENER="nvim"
 export FZF_DEFAULT_OPTS="--color=bg+:-1,bg:-1,spinner:0,hl:51"
 export FZF_DEFAULT_COMMAND="rg --files --hidden -g !.git"
 export GOPATH="$HOME/.go"
-export PATH="$PATH:$HOME/.go/bin:$GOROOT/bin:$GOPATH/bin:$HOME/.cargo/bin:/usr/local/bin"
-export HELM_EXPERIMENTAL_OCI="1"
+export PATH="$PATH:$HOME/.go/bin:$GOROOT/bin:$GOPATH/bin:$HOME/.cargo/bin:/usr/local/bin:$HOME/.local/bin"
 export PASSWORD_STORE_DIR="$HOME/Git/store"
-export LANG=en_US.UTF-8
+export HELM_EXPERIMENTAL_OCI="1"
+export LANG="en_US.UTF-8"
+export VAULT_ADDR="https://vault.homeserver.local"
 
 # ==============================================================================
 # 6. COMPLETION & AUTOCORRECT (with cache)
