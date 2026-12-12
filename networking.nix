@@ -25,6 +25,7 @@
       "vminsert.homeserver.local"
       "vmselect.homeserver.local"
       "kubeapi.homeserver.local"
+      "vault.homeserver.local"
     ];
     "192.168.0.90" = [
       "git.homeserver.local"

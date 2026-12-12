@@ -112,53 +112,66 @@ commit() {
 }
 
 sync_remotes() {
-  declare -a local_arr=("nixos" "store" "library" "kubernetes" "zmq-store")
+  # Список проектов
+  declare -a projects=("nixos" "store" "library" "kubernetes" "zmq-store")
 
-  github_prefix="git@github.com:alexmalder"
-  gitea_prefix="https://git.homeserver.local/devopsfaith"
-  workdir="$HOME/Infrastructure/git"
-  gitea_origin="origin"
-  github_origin="github"
+  # Маппинг нестандартных веток (для остальных по умолчанию используется main)
+  declare -A custom_branches=(
+    ["kubernetes"]="release"
+  )
+  local default_branch="main"
 
-  for project in "${local_arr[@]}"; do
+  local github_prefix="git@github.com:alexmalder"
+  local gitea_prefix="https://git.homeserver.local/devopsfaith"
+  local workdir="$HOME/Infrastructure/git"
+  local gitea_origin="origin"
+  local github_origin="github"
+
+  for project in "${projects[@]}"; do
     local repo_dir="$workdir/$project"
+    local branch="${custom_branches[$project]:-$default_branch}"
     local action=""
     local output=""
 
-    # 1. Pull or Clone from Gitea
+    # 1. Pull или Clone из Gitea
     if [[ -d "$repo_dir" ]]; then
-        action="pull"
-        output=$(git -C "$repo_dir" pull "$gitea_origin" main 2>&1) || {
-        printf "[%-15s] ❌ Failed during %s: %s\n" "$project" "$action" "${output//$'\n'/ }"
+      action="pull"
+      
+      # Убеждаемся, что находимся на нужной ветке (на случай переключения с main на release)
+      git -C "$repo_dir" checkout "$branch" &>/dev/null || git -C "$repo_dir" checkout -b "$branch" "$gitea_origin/$branch" &>/dev/null
+
+      output=$(git -C "$repo_dir" pull "$gitea_origin" "$branch" 2>&1) || {
+        printf "[%-15s] ❌ Failed during %s (%s): %s\n" "$project" "$action" "$branch" "${output//$'\n'/ }"
         continue
       }
 
-      # Skip if already up to date (and no unpushed local commits exist)
-      if [[ "$output" == *"up to date"* ]] && [[ -z $(git -C "$repo_dir" log "$github_origin/main..main" 2>/dev/null) ]]; then
-        printf "[%-15s] ⚪ Skipped (already up to date)\n" "$project"
+      # Пропускаем, если изменений нет и нечего пушить в GitHub
+      if [[ "$output" == *"up to date"* ]] && [[ -z $(git -C "$repo_dir" log "$github_origin/$branch..$branch" 2>/dev/null) ]]; then
+        printf "[%-15s] ⚪ Skipped (%s is up to date)\n" "$project" "$branch"
         continue
       fi
     else
       action="clone"
-      output=$(git clone "$gitea_prefix/$project" "$repo_dir" 2>&1) || {
-        printf "[%-15s] ❌ Failed during %s: %s\n" "$project" "$action" "${output//$'\n'/ }"
+      # Клонируем сразу нужную ветку (-b)
+      output=$(git clone -b "$branch" "$gitea_prefix/$project" "$repo_dir" 2>&1) || {
+        printf "[%-15s] ❌ Failed during %s (%s): %s\n" "$project" "$action" "$branch" "${output//$'\n'/ }"
         continue
       }
     fi
 
-    # 2. Add GitHub remote only if it doesn't exist yet
+    # 2. Добавляем remote GitHub, если его еще нет
     if ! git -C "$repo_dir" remote get-url "$github_origin" &>/dev/null; then
       git -C "$repo_dir" remote add "$github_origin" "$github_prefix/$project" &>/dev/null
     fi
 
-    # 3. Push to GitHub
-    output=$(git -C "$repo_dir" push -u "$github_origin" main 2>&1) || {
-      printf "[%-15s] ❌ Failed during push: %s\n" "$project" "${output//$'\n'/ }"
+    # 3. Пушим целевую ветку в GitHub
+    output=$(git -C "$repo_dir" push -u "$github_origin" "$branch" 2>&1) || {
+      printf "[%-15s] ❌ Failed during push (%s): %s\n" "$project" "$branch" "${output//$'\n'/ }"
       continue
     }
 
-    # 4. Print success summary
-    printf "[%-15s] ✅ Synced (%s -> github)\n" "$project" "$action"
+    # 4. Итоговый статус с указанием ветки
+    printf "[%-15s] ✅ Synced (%s [%s] -> github)\n" "$project" "$action" "$branch"
   done
 }
 
