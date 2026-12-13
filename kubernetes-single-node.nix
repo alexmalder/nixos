@@ -41,16 +41,36 @@ in {
     addons.dns = {
       enable = true;
       corednsImage = pkgs.dockerTools.pullImage {
-        #imageName = "coredns/coredns";
-        #imageDigest = "sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26";
-        #hash = "sha256-VgorHUi+sJG1zMN+pLjedYbG3owsv3J7IZSM4ggr1X8=";
-
         imageName = "git.homeserver.local/devopsfaith/coredns";
         imageDigest = "sha256:3429e3bbffb1e839470c4a3541d4d78aca84a1394c75a539d0200c58c63196ac";
         hash = "sha256-3OPj3i3TzYQM7MOO+8+oBt83nsZi2LIs7gXojk8V1KQ=";
-
         finalImageTag = "1.15.0";
       };
+      # Custom Corefile with forwarding to BIND server
+      corefile = ''
+        .:10053 {
+          errors
+          health :10054
+          kubernetes ${config.services.kubernetes.addons.dns.clusterDomain} in-addr.arpa ip6.arpa {
+            pods insecure
+            fallthrough in-addr.arpa ip6.arpa
+          }
+
+          # The local zone is forwarded to BIND.
+          forward homeserver.local 192.168.0.90
+
+          # External traffic can be sent to BIND (if recursion is enabled) or directly to 8.8.8.8.
+          forward . 192.168.0.90 {
+            except homeserver.local
+          }
+
+          prometheus :10055
+          cache 30
+          loop
+          reload
+          loadbalance
+        }
+      '';
     };
 
     # Highly recommended: Disable swap check if your NixOS machine uses swap
