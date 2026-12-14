@@ -15,6 +15,7 @@
       ./video.nix
       ./loki.nix
       ./gitea.nix
+      ./haproxy.nix
       ./kubernetes-single-node.nix
       ./vector.nix
       ./graphical-desktop.nix

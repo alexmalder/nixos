@@ -126,7 +126,7 @@ sync_remotes() {
   local default_branch="main"
 
   local github_prefix="git@github.com:alexmalder"
-  local gitea_prefix="https://git.homeserver.local/devopsfaith"
+  local gitea_prefix="git@git.homeserver.local:devopsfaith"
   local workdir="$HOME/Infrastructure/git"
   local gitea_origin="origin"
   local github_origin="github"
