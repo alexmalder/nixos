@@ -17,11 +17,11 @@ let
     grafana IN A  192.168.0.100
     vminsert IN A 192.168.0.100
     vmselect IN A 192.168.0.100
-    kubeapi IN A  192.168.0.100
     vault   IN A  192.168.0.100
 
     git     IN A  192.168.0.90
     loki    IN A  192.168.0.90
+    kubeapi IN A  192.168.0.90
   '';
 in
 {
@@ -29,7 +29,11 @@ in
   services.bind = {
     enable = true;
     listenOn = [ "127.0.0.1" "192.168.0.90" ];
-    cacheNetworks = [ "any" ];
+    cacheNetworks = [ 
+      "127.0.0.0/8"
+      "192.168.0.0/24"
+      "10.0.0.0/8" # Allow cilium pods
+    ];
     forwarders = [ "8.8.8.8" ];
     extraOptions = ''
       recursion yes;
@@ -40,7 +44,11 @@ in
     zones."homeserver.local" = {
       master = true;
       file = homeserverZone;
-      allowQuery = [ "any" ];
+      allowQuery = [ 
+        "127.0.0.0/8"
+        "192.168.0.0/24"
+        "10.0.0.0/8" # Allow cilium pods
+      ];
     };
   };
 
@@ -58,6 +66,13 @@ in
 
   # Enables wireless support via wpa_supplicant.
   # networking.wireless.enable = true;  
+
+  networking.firewall.trustedInterfaces = [
+    "cilium_host"
+    "cilium_net"
+    "cilium_vxlan"
+    "lxc+"
+  ];
 
   # Open ports in the firewall.
   networking.firewall = {

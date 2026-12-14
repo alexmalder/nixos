@@ -15,6 +15,7 @@ in {
     kubectl
     kubernetes
     kubernetes-helm
+    cilium-cli
     argocd
     nerdctl
   ];
@@ -34,8 +35,15 @@ in {
     apiserver = {
       securePort = kubeMasterAPIServerPort;
       advertiseAddress = kubeMasterIP;
-      # for test openebs
+      # openebs settings
       allowPrivileged = true;
+    };
+
+    flannel.enable = false;
+
+    kubelet = {
+      extraOpts = "--fail-swap-on=false";
+      cni.packages = [ ]; # Убираем стандартные пакеты CNI, чтобы не конфликтовали с Cilium
     };
 
     addons.dns = {
@@ -73,15 +81,15 @@ in {
       '';
     };
 
-    # Highly recommended: Disable swap check if your NixOS machine uses swap
-    kubelet.extraOpts = "--fail-swap-on=false";
-  };
+    proxy.enable = false;
 
-  #systemd.services.etcd.serviceConfig = {
-  #  Nice = -15;
-  #  IOSchedulingClass = "realtime";
-  #  IOSchedulingPriority = 0;
-  #};
+  };
+  # for cillium
+  boot.kernelModules = [
+    "br_netfilter"
+    "ip_tables"
+    "iptable_nat"
+  ];
 
   # Local pvc (openebs)
   systemd.tmpfiles.rules = [

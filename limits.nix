@@ -7,6 +7,12 @@
     "fs.nr_open" = 2097152;
     "fs.inotify.max_user_watches" = 524288;
     "fs.inotify.max_user_instances" = 8192;
+
+    "net.ipv4.conf.all.rp_filter" = 0;
+    "net.ipv4.conf.default.rp_filter" = 0;
+    "net.ipv4.conf.cilium_host.rp_filter" = 0;
+    "net.ipv4.conf.cilium_net.rp_filter" = 0;
+    "net.ipv4.conf.all.route_localnet" = 1;
   };
   
   systemd.settings.Manager = {

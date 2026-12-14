@@ -31,4 +31,5 @@
     powerOnBoot = true; # Automatically turns on Bluetooth on startup
   };
 
+  services.blueman.enable = true;
 }

@@ -15,15 +15,13 @@
       ./video.nix
       ./loki.nix
       ./gitea.nix
-      ./haproxy.nix
       ./kubernetes-single-node.nix
       ./vector.nix
-      ./ui.nix
+      ./graphical-desktop.nix
       ./home-manager.nix
       ./fonts.nix
       ./periphery.nix
       ./limits.nix
-      #./gitlab-runner.nix
     ];
 
   # Use the systemd-boot EFI boot loader.

@@ -15,9 +15,13 @@ zinit light sindresorhus/pure
 
 # Autosuggestions и Syntax Highlighting
 zinit light zsh-users/zsh-autosuggestions
-
-zinit ice wait lucid
+#zinit ice wait lucid
 zinit light zdharma-continuum/fast-syntax-highlighting
+
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+ZSH_AUTOSUGGEST_USE_ASYNC=true
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+ZSH_AUTOSUGGEST_DELAY=0.2
 
 # ==============================================================================
 # 3. FZF
@@ -81,7 +85,7 @@ else
 fi
 
 zstyle ':completion:*' menu select
-zstyle ':completion:*' completer _complete _match _approximate
+zstyle ':completion:*' completer _complete _match
 zstyle ':completion:*:match:*' original only
 zstyle ':completion:*:approximate:*' max-errors 1 numeric
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
