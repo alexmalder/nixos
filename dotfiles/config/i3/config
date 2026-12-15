@@ -124,8 +124,8 @@ set $ror $HOME/.local/bin/run-or-raise.sh
 bindsym $mod+w exec --no-startup-id $ror $ws1 firefox
 bindsym $mod+e exec --no-startup-id $ror $ws2 Telegram telegramdesktop
 bindsym $mod+x exec --no-startup-id $ror $ws3 kitty
-bindsym $mod+4 exec --no-startup-id $ror $ws4 obsidian
-bindsym $mod+f exec --no-startup-id $ror $ws4 libreoffice
+bindsym $mod+d exec --no-startup-id $ror $ws4 obsidian
+bindsym $mod+4 exec --no-startup-id $ror $ws4 libreoffice
 bindsym $mod+1 exec --no-startup-id $ror $ws5 code
 
 # Keep your existing window assignments
@@ -164,7 +164,7 @@ default_floating_border none
 bindsym $mod+r mode "resize"
 
 # start dmenu (a program launcher)
-bindsym $mod+d exec --no-startup-id rofi -show drun
+bindsym $mod+2 exec --no-startup-id rofi -show drun
 bindsym $mod+Tab exec rofi -show window
 
 # Window & Tab Colors
