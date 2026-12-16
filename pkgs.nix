@@ -86,6 +86,6 @@
     picom
     libreoffice
     telegram-desktop
-    vscode
+    lapce
   ];
 }
