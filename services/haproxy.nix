@@ -2,7 +2,7 @@
 
 {
   age.secrets."homeserver.pem" = {
-    file = ./secrets/homeserver.pem.age;
+    file = ../secrets/homeserver.pem.age;
     owner = "haproxy";
     group = "haproxy";
     mode = "0400";

@@ -1,9 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  # Install firefox
-  programs.firefox.enable = true;
-
   # Install email client
   programs.evolution.enable = true;
 
@@ -32,6 +29,7 @@
     cliamp
     glow
     nb
+    unzip
 
     # --- Terminal & Shell Enhancements ---
     vim
@@ -42,6 +40,8 @@
     nnn
     tmux
     zoxide
+    nix-search-cli
+
 
     # --- System Monitoring & Containers ---
     htop
@@ -86,6 +86,7 @@
     picom
     libreoffice
     telegram-desktop
-    lapce
+    vscode
+    google-chrome
   ];
 }

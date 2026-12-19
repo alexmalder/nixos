@@ -9,20 +9,23 @@
     [ 
       # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./user-account.nix
-      ./pkgs.nix
-      ./networking.nix
-      ./video.nix
-      ./loki.nix
-      ./gitea.nix
-      ./haproxy.nix
-      ./kubernetes-single-node.nix
-      ./vector.nix
-      ./graphical-desktop.nix
-      ./home-manager.nix
-      ./fonts.nix
-      ./periphery.nix
-      ./limits.nix
+
+      ./hosts/limits.nix
+      ./hosts/networking.nix
+      ./hosts/periphery.nix
+      
+      ./system/fonts.nix
+      ./system/graphical-desktop.nix
+      ./system/home-manager.nix
+      ./system/pkgs.nix
+      ./system/user-account.nix
+      ./system/video.nix
+      
+      ./services/gitea.nix
+      ./services/haproxy.nix
+      ./services/kubernetes-single-node.nix
+      ./services/loki.nix
+      ./services/vector.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -43,6 +46,20 @@
     "nix-command" 
     "flakes" 
   ];
+
+  nix.settings = {
+    cores = 1;
+    max-jobs = 1;
+  };
+
+  environment.sessionVariables = {
+    GOPATH = "$HOME/.go";
+    PATH = [
+      "$HOME/.go/bin"
+      "$HOME/.cargo/bin"
+      "$HOME/.local/bin"
+    ];
+  };
 
   security.pki.certificateFiles = [ ./certs/homeserver.crt ];
 
