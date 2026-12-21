@@ -47,6 +47,7 @@
     zoxide
     nix-search-cli
     xdotool
+    xkb-switch
     smartmontools
     openssl
 
