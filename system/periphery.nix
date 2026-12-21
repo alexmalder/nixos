@@ -1,13 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us,ru";
-    variant = "";
-    #options = "grp:win_space_toggle";
-  };
-
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
@@ -21,9 +14,6 @@
     pulse.enable = true;
     jack.enable = true;
   };
-
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
 
   # Bluetooth setup
   hardware.bluetooth = {

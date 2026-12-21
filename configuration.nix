@@ -10,17 +10,19 @@
       # Include the results of the hardware scan.
       ./hardware-configuration.nix
 
-      ./hosts/limits.nix
-      ./hosts/networking.nix
-      ./hosts/periphery.nix
-      
-      ./system/fonts.nix
-      ./system/graphical-desktop.nix
-      ./system/home-manager.nix
+      ./system/limits.nix
+      ./system/networking.nix
+      ./system/periphery.nix
       ./system/pkgs.nix
+      ./system/proxy.nix
       ./system/user-account.nix
       ./system/video.nix
+
+      ./home/fonts.nix
+      ./home/graphical-desktop.nix
+      ./home/home-manager.nix
       
+      ./services/bind.nix
       ./services/gitea.nix
       ./services/haproxy.nix
       ./services/kubernetes-single-node.nix

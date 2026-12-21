@@ -6,11 +6,17 @@
     gtk = {
       enable = true;
       theme = {
-        package = pkgs.flat-remix-gtk;
-        name = "Flat-Remix-GTK-White-Darkest";
+        package = pkgs.orchis-theme;
+        name = "Orchis-Red-Dark";
+      };
+      iconTheme = {
+        package = pkgs.fluent-icon-theme;
+        name = "Fluent-dark";
       };
     };
+
     home.stateVersion = "26.05";
+
     xdg.configFile = {
       "nvim" = {
         source = ../dotfiles/config/nvim;

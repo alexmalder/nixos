@@ -3,8 +3,17 @@
 {
   # Recommended so GTK/Firefox apps persist settings like dialog sizes
   programs.dconf.enable = true;
+  
   # Recommended for i3blocks to find scripts in /libexec
   environment.pathsToLink = [ "/libexec" ];
+
+  # Configure keymap in X11
+  services.xserver.xkb = {
+    layout = "us,ru";
+    variant = "";
+    #options = "grp:win_space_toggle";
+  };
+
   # Enable X11 and i3
   services.xserver = {
     enable = true;
@@ -18,7 +27,7 @@
         greeters.gtk = {
           enable = true;
           extraConfig = ''
-            theme-name = Flat-Remix-GTK-White-Darkest
+            theme-name = Orchis-Red-Dark
             icon-theme-name = Fluent dark
           '';
         };
@@ -38,6 +47,7 @@
         thunar
         gthumb
         flat-remix-gtk
+        orchis-theme
       ];
     };
   };

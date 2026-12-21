@@ -46,6 +46,7 @@
     tmux
     zoxide
     nix-search-cli
+    nix-output-monitor
     xdotool
     xkb-switch
     smartmontools
