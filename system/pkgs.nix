@@ -16,6 +16,11 @@
   # Use for obsidian (and apple fonts)
   nixpkgs.config.allowUnfree = true;
 
+  programs.happ = {
+    enable = true;         # Installs the Happ GUI and happd binary
+    tunMode.enable = true; # Sets up the root systemd service, firewall, and HWID fix
+  };
+
   # Install packages
   environment.systemPackages = with pkgs; [
     # --- Core CLI & File Utilities ---
@@ -41,7 +46,9 @@
     tmux
     zoxide
     nix-search-cli
-
+    xdotool
+    smartmontools
+    openssl
 
     # --- System Monitoring & Containers ---
     htop

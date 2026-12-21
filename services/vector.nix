@@ -17,7 +17,7 @@
           # scrape node exporter and systemd exporter metrics
           endpoints = [
             "http://192.168.0.90:9000/metrics"
-            #"http://192.168.0.90:9558/metrics"
+            "http://127.0.0.1:9448/metrics"
           ];
           scrape_interval_secs = 15;
         };

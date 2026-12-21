@@ -31,7 +31,6 @@
         lxappearance
         feh
         rofi
-        i3status
         i3lock
         i3blocks
         dunst

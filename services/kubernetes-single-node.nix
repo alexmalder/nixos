@@ -22,7 +22,13 @@ in {
 
   # 2.1. Setup cert manager
   services.certmgr = {
-    renewInterval = "72h"; # default is 30m, why?
+    # Check every hour if certs need renewal
+    renewInterval = "1h";
+    # Start renewal attempts 30 days before expiry
+    validMin = "720h";
+    # Prometheus metrics endpoint (optional)
+    metricsPort = 9488;
+    metricsAddress = "127.0.0.1";
   };
 
   # 3. Enable vanilla Kubernetes services

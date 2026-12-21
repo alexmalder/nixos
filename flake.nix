@@ -12,9 +12,12 @@
     apple-fonts = {
       url = "github:Lyndeno/apple-fonts.nix";
     };
+    happ-nix = {
+      url = "github:d4hl/happ-nix/release";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, agenix, apple-fonts, ... }: {
+  outputs = { self, nixpkgs, home-manager, agenix, happ-nix, apple-fonts, ... }: {
     nixosConfigurations.devopsfaith-desktop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit apple-fonts; };
@@ -22,6 +25,7 @@
         ./configuration.nix
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default
+        happ-nix.nixosModules.default
       ];
     };
   };
