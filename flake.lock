@@ -23,7 +23,9 @@
     "apple-fonts": {
       "inputs": {
         "ci": "ci",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
         "ny": "ny",
         "sf-arabic": "sf-arabic",
         "sf-armenian": "sf-armenian",
@@ -95,22 +97,43 @@
         "type": "github"
       }
     },
-    "happ-nix": {
+    "floorp": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1797001867,
-        "narHash": "sha256-1nhhmPuPNG0OoEexG25eXY9DY1WVm7cAZMdPzU5QVDQ=",
-        "owner": "d4hl",
-        "repo": "happ-nix",
-        "rev": "bd26eb6566b1270bbd25f6d41ec0c5786c20d93d",
+        "lastModified": 1797511364,
+        "narHash": "sha256-shieMH12z/myWOF+OM8sTO1w1Osh+2W7F8VHPf9kySc=",
+        "owner": "Floorp-Projects",
+        "repo": "Floorp-Nix",
+        "rev": "9141bc2af5a43d15aef8d0be6ffb22f16cdead3a",
         "type": "github"
       },
       "original": {
-        "owner": "d4hl",
-        "ref": "release",
-        "repo": "happ-nix",
+        "owner": "Floorp-Projects",
+        "repo": "Floorp-Nix",
+        "type": "github"
+      }
+    },
+    "happ-cli": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792424925,
+        "narHash": "sha256-IRs9OYZuyRnnDYF99tEIXou9EKFsJh8pH0/TF9XVxVg=",
+        "owner": "Tr0sT",
+        "repo": "happ-cli",
+        "rev": "70c58c7b482d131f9c77fefcf8f69a3232d6e8a1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Tr0sT",
+        "repo": "happ-cli",
         "type": "github"
       }
     },
@@ -136,38 +159,6 @@
       }
     },
     "nixpkgs": {
-      "locked": {
-        "lastModified": 1771848320,
-        "narHash": "sha256-0MAd+0mun3K/Ns8JATeHT1sX28faLII5hVLq0L3BdZU=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "2fc6539b481e1d2569f25f8799236694180c0993",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1795761588,
-        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
       "locked": {
         "lastModified": 1796497007,
         "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
@@ -199,9 +190,10 @@
       "inputs": {
         "agenix": "agenix",
         "apple-fonts": "apple-fonts",
-        "happ-nix": "happ-nix",
+        "floorp": "floorp",
+        "happ-cli": "happ-cli",
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs"
       }
     },
     "sf-arabic": {

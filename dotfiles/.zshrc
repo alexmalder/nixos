@@ -48,8 +48,7 @@ bindkey "^[[1;5D" backward-word
 # 5. ENV VARS & ALIASES
 # ==============================================================================
 alias vim="nvim"
-alias ff='vim $(fzf)'
-alias ls="eza"
+alias ll="eza --icons -la --no-time --octal-permissions --no-permissions"
 alias :wq!="exit"
 
 export VISUAL="nvim"

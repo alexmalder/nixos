@@ -16,9 +16,9 @@
   # Use for obsidian (and apple fonts)
   nixpkgs.config.allowUnfree = true;
 
-  programs.happ = {
-    enable = true;         # Installs the Happ GUI and happd binary
-    tunMode.enable = true; # Sets up the root systemd service, firewall, and HWID fix
+  services.happ-cli = {
+    enable = true;
+    mode = "proxy";
   };
 
   # Install packages
@@ -51,6 +51,7 @@
     xkb-switch
     smartmontools
     openssl
+    imwheel
 
     # --- System Monitoring & Containers ---
     htop
@@ -95,7 +96,6 @@
     picom
     libreoffice
     telegram-desktop
-    vscode
     google-chrome
   ];
 }

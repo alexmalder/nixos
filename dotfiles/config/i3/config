@@ -17,9 +17,10 @@ font pango:monospace 8
 
 # Start XDG autostart .desktop files using dex. See also
 # https://wiki.archlinux.org/index.php/XDG_Autostart
-exec --no-startup-id polybar
-exec --no-startup-id feh --bg-fill $HOME/Pictures/Wallpapers/liquid-red-1.jpg
+exec --no-startup-id feh --bg-fill /etc/nixos/pics/purple-1.jpg
 exec --no-startup-id picom --config $HOME/.config/picom/picom.conf
+exec --no-startup-id imwheel -k
+exec --no-startup-id systemctl --user start polybar.service
 exec_always --no-startup-id killall -q dunst; dunst
 exec_always --no-startup-id xrandr --output HDMI-0 --mode 2560x1600
 
@@ -95,7 +96,7 @@ bindsym $mod+a focus parent
 # focus the child container
 #bindsym $mod+d focus child
 
-bindsym $mod+l exec --no-startup-id xkb-switch -n
+bindsym Control+space exec --no-startup-id xkb-switch -n
 
 # Define Workspaces
 set $ws1 "1: Browser"
@@ -133,6 +134,8 @@ bindsym $mod+Shift+1 move container to workspace number $ws5
 
 # Keep your existing window assignments
 assign [class="(?i)qutebrowser"] $ws1
+assign [class="(?i)firefox"] $ws1
+assign [class="(?i)floorp"] $ws1
 assign [class="(?i)google-chrome"] $ws1
 assign [class="(?i)telegramdesktop"] $ws2
 assign [class="(?i)kitty"] $ws3

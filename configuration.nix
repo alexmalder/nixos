@@ -14,7 +14,7 @@
       ./system/networking.nix
       ./system/periphery.nix
       ./system/pkgs.nix
-      ./system/proxy.nix
+      #./system/proxy.nix
       ./system/user-account.nix
       ./system/video.nix
 
@@ -63,10 +63,14 @@
     ];
   };
 
-  security.pki.certificateFiles = [ ./certs/homeserver.crt ];
+  security.pki.certificateFiles = [ 
+    ./certs/homeserver.crt
+    ./certs/ca.crt
+  ];
 
   services.prometheus.exporters.node = {
     enable = true;
     port = 9000;
   };
+
 }

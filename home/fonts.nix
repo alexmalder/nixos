@@ -7,7 +7,7 @@
     roboto-mono
   ]) ++ (with apple-fonts.packages.${pkgs.system}; [
     sf-pro-nerd
-    sf-compact
-    sf-mono-nerd
+    #sf-compact
+    #sf-mono-nerd
   ]);
 }

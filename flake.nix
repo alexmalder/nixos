@@ -11,13 +11,33 @@
     };
     apple-fonts = {
       url = "github:Lyndeno/apple-fonts.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-    happ-nix = {
-      url = "github:d4hl/happ-nix/release";
+    #happ-nix = {
+    #  url = "github:d4hl/happ-nix/release";
+    #  inputs.nixpkgs.follows = "nixpkgs";
+    #};
+    happ-cli = {
+      url = "github:Tr0sT/happ-cli";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    floorp = {
+      url = "github:Floorp-Projects/Floorp-Nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, agenix, happ-nix, apple-fonts, ... }: {
+  outputs = { 
+    self, 
+    nixpkgs, 
+    home-manager, 
+    agenix, 
+    #happ-nix, 
+    happ-cli, 
+    floorp, 
+    apple-fonts, 
+    ... 
+  }: {
     nixosConfigurations.devopsfaith-desktop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit apple-fonts; };
@@ -25,7 +45,14 @@
         ./configuration.nix
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default
-        happ-nix.nixosModules.default
+        #happ-nix.nixosModules.default
+        happ-cli.nixosModules.default
+        # floorp
+        ({ pkgs, ... }: {
+          environment.systemPackages = [
+            floorp.packages.${pkgs.system}.default
+          ];
+        })
       ];
     };
   };

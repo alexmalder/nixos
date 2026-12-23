@@ -11,7 +11,7 @@
   services.xserver.xkb = {
     layout = "us,ru";
     variant = "";
-    #options = "grp:win_space_toggle";
+    options = "ctrl:nocaps";
   };
 
   # Enable X11 and i3
@@ -23,7 +23,7 @@
       #defaultSession = "none+i3";
       lightdm = {
         enable = true;
-        background = "/etc/nixos/pics/liquid-red-1.jpg"; # Optional display manager background
+        background = "/etc/nixos/pics/purple-1.jpg";
         greeters.gtk = {
           enable = true;
           extraConfig = ''

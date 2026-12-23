@@ -35,6 +35,7 @@
     };
     home.file = {
       ".zshrc".source = ../dotfiles/.zshrc;
+      ".imwheelrc".source = ../dotfiles/.imwheelrc;
       ".local/bin" = {
         source = ../dotfiles/bin;
         recursive = true;
@@ -42,7 +43,7 @@
     };
     home.pointerCursor = {
       gtk.enable = true;
-      x11.enable = true; # Enable if using X11
+      x11.enable = true;
       package = pkgs.apple-cursor;
       name = "macOS";
       size = 32;
@@ -56,7 +57,6 @@
       };
 
       script = ''
-        polybar-msg cmd quit
         polybar main &
       '';
 
@@ -100,10 +100,26 @@
           font-0 = "IosevkaTerm Nerd Font Mono:size=15;2";
 
           modules-left = "i3";
-          modules-right = "cpu memory filesystem pulseaudio date";
+          modules-right = "cpu memory filesystem xkb pulseaudio date tray";
 
-          tray-position = "right";
-          tray-background = "\${colors.bg}";
+        };
+
+        "module/xkb" = {
+          type = "custom/script";
+          exec = "(${pkgs.xkb-switch}/bin/xkb-switch -p; ${pkgs.xkb-switch}/bin/xkb-switch -W) | ${pkgs.gawk}/bin/awk '{ print toupper($0); fflush(); }'";
+          tail = true;
+
+          # Переводим вывод в верхний регистр через sed (или tr) прямо в формате или команде:
+          exec-if = "command -v xkb-switch";
+          format = "<label>";
+          format-prefix = "KEY ";
+          format-prefix-foreground = "\${colors.green}";
+
+          label = "%output%";
+          label-foreground = "\${colors.fg-bright}";
+
+          # Переключение раскладки по клику левой кнопкой мыши
+          click-left = "${pkgs.xkb-switch}/bin/xkb-switch -n";
         };
 
         "module/i3" = {
@@ -175,8 +191,16 @@
           label = "%date% %time%";
           label-foreground = "\${colors.fg-bright}";
         };
+
+        "module/tray" = {
+          type = "internal/tray";
+
+          format = "<tray>";
+          format-background = "\${colors.bg}";
+          tray-size = "70%";
+          tray-spacing = "8pt";
+        };
       };
     };
-
   };
 }
