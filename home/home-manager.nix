@@ -109,8 +109,6 @@
           exec = "(${pkgs.xkb-switch}/bin/xkb-switch -p; ${pkgs.xkb-switch}/bin/xkb-switch -W) | ${pkgs.gawk}/bin/awk '{ print toupper($0); fflush(); }'";
           tail = true;
 
-          # Переводим вывод в верхний регистр через sed (или tr) прямо в формате или команде:
-          exec-if = "command -v xkb-switch";
           format = "<label>";
           format-prefix = "KEY ";
           format-prefix-foreground = "\${colors.green}";
@@ -118,7 +116,6 @@
           label = "%output%";
           label-foreground = "\${colors.fg-bright}";
 
-          # Переключение раскладки по клику левой кнопкой мыши
           click-left = "${pkgs.xkb-switch}/bin/xkb-switch -n";
         };
 
