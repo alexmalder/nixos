@@ -128,6 +128,8 @@ cookie_whitelist = [
     '*://*.qwen.ai/*',
     '*://*.deepseek.com/*',
     '*://*.gitlab.com/*',
+    '*://chatgpt.com/*',
+    '*://*.chatgpt.com/*',
 ]
 
 for pattern in cookie_whitelist:
