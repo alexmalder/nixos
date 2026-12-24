@@ -111,6 +111,8 @@ setopt HIST_IGNORE_SPACE
 setopt HIST_REDUCE_BLANKS
 
 commit() {
+  git status --short --untracked-files=all
+
   if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
     echo "Error: Not a git repository."
     return 1
