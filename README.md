@@ -2,6 +2,31 @@
 
 1. etcd
 2. flannel -> cilium
+
+   ```nix
+   # try fix bin dir (bug)
+   {
+     virtualisation.containerd.settings = {
+       plugins."io.containerd.cri.v1.runtime".cni = {
+         bin_dirs = [
+           "/opt/cni/bin"
+           "/opt/cilium-cni/bin"
+         ];
+       };
+     };
+   }
+   ```
+
+   ```yaml
+   # cilium
+   cni:
+     binPath: /opt/cilium-cni/bin
+   ```
+
+   ```bash
+   helm get manifest cilium -n kube-system
+   ```
+
 3. kube-apiserver
 4. kube-certmgr-bootstrap
 5. kube-controller-mananger

@@ -13,10 +13,6 @@
       url = "github:Lyndeno/apple-fonts.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    #happ-nix = {
-    #  url = "github:d4hl/happ-nix/release";
-    #  inputs.nixpkgs.follows = "nixpkgs";
-    #};
     happ-cli = {
       url = "github:Tr0sT/happ-cli";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,7 +28,6 @@
     nixpkgs, 
     home-manager, 
     agenix, 
-    #happ-nix, 
     happ-cli, 
     floorp, 
     apple-fonts, 
@@ -45,7 +40,6 @@
         ./configuration.nix
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default
-        #happ-nix.nixosModules.default
         happ-cli.nixosModules.default
         # floorp
         ({ pkgs, ... }: {
