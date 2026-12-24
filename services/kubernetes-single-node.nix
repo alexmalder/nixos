@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   # For single-node setups with easyCerts
@@ -90,12 +90,22 @@ in {
     proxy.enable = false;
 
   };
+
   # for cillium
   boot.kernelModules = [
     "br_netfilter"
     "ip_tables"
     "iptable_nat"
   ];
+
+  virtualisation.containerd.settings = {
+    version = lib.mkForce 4;
+
+    plugins."io.containerd.cri.v1.runtime".cni.bin_dirs = [
+      "/opt/cni/bin"
+      "/opt/cilium-cni/bin"
+    ];
+  };
 
   # Local pvc (openebs)
   systemd.tmpfiles.rules = [

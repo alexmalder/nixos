@@ -52,12 +52,14 @@
     smartmontools
     openssl
     imwheel
+    inotify-tools
 
     # --- System Monitoring & Containers ---
     htop
     btop
     ctop
     k9s
+    cri-tools
 
     # --- Networking & Security ---
     dig
