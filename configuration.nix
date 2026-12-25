@@ -49,10 +49,10 @@
     "flakes" 
   ];
 
-  nix.settings = {
-    cores = 1;
-    max-jobs = 1;
-  };
+  # nix.settings = {
+  #   cores = 1;
+  #   max-jobs = 1;
+  # };
 
   environment.sessionVariables = {
     GOPATH = "$HOME/.go";

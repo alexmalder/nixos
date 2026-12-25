@@ -16,9 +16,6 @@ vim.g.mapleader = " " -- Make sure to set `mapleader` before lazy so your mappin
 require("lazy").setup({
   "nvim-mini/mini.completion",
   "nvim-mini/mini.keymap",
-  "ajeetdsouza/zoxide",
-  "jvgrootveld/telescope-zoxide",
-  "hashivim/vim-terraform",
   {
     "nvim-treesitter/nvim-treesitter",
     branch = "main",
@@ -159,5 +156,40 @@ require("lazy").setup({
       "nvim-tree/nvim-web-devicons", -- optional, but recommended
     },
     lazy = false, -- neo-tree will lazily load itself
-  }
+  },
+
+  {
+      "alfaix/nvim-zoxide",
+      dependencies = {"nvim-lua/plenary.nvim"},
+      opts = {
+          -- will define Z[!], Zt[!], Zw[!] for :cd, :tcd, :lcd respectively 
+          -- set to false if you want to define different ones
+          define_commands = true,
+          -- path to zoxide executable; by default must be in $PATH
+          path = "zoxide",
+      }
+  },
+  -- optional for telescope integration
+  {
+      "nvim-telescope/telescope.nvim",
+      opts = {
+          -- your other telescope configuration is here
+          extensions = {
+              -- you can put theme options here, e.g.
+              -- ["zoxide"] = require"telescope.themes".get_dropdown({})
+              -- not that require"telescope.themes" will likely need moving 
+              -- this to config() instead of opts depending on your lazy setup
+              ["zoxide"] = {}
+          }
+      },
+      config = function(_, opts)
+          -- other stuff, such as require"telescope".setup(opts)
+          -- you can skip this but tab completion for it won't be available 
+          -- until it's lazy-loaded
+          -- https://github.com/nvim-telescope/telescope.nvim?tab=readme-ov-file#extensions
+          require"telescope".load_extension("zoxide")
+      end
+  },
+
+  "hashivim/vim-terraform",
 })
