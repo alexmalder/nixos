@@ -41,10 +41,11 @@
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default
         happ-cli.nixosModules.default
-        # floorp
+        # packages
         ({ pkgs, ... }: {
           environment.systemPackages = [
             floorp.packages.${pkgs.system}.default
+            agenix.packages.${pkgs.system}.default
           ];
         })
       ];
