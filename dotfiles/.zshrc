@@ -50,6 +50,7 @@ bindkey "^[[1;5D" backward-word
 alias vim="nvim"
 alias ll="eza --icons -la --no-time --octal-permissions --no-permissions"
 alias :wq!="exit"
+alias nixos-release="sudo nixos-rebuild switch 2>&1 | nom"
 
 export VISUAL="nvim"
 export EDITOR="nvim"
