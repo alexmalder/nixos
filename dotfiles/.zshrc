@@ -57,10 +57,11 @@ export EDITOR="nvim"
 export NNN_OPENER="nvim"
 export FZF_DEFAULT_OPTS="--color=bg+:-1,bg:-1,spinner:0,hl:51"
 export FZF_DEFAULT_COMMAND="rg --files --hidden -g !.git"
-export PASSWORD_STORE_DIR="$HOME/Git/store"
 export HELM_EXPERIMENTAL_OCI="1"
 export LANG="en_US.UTF-8"
 export VAULT_ADDR="https://vault.homeserver.local"
+export PASSAGE_DIR="$HOME/Git/agenix"
+export PASSAGE_IDENTITIES_FILE="$HOME/.ssh/agenix"
 
 # ==============================================================================
 # 6. COMPLETION & AUTOCORRECT (with cache)
@@ -135,7 +136,7 @@ commit() {
 
 sync_remotes() {
   # Список проектов
-  declare -a projects=("nixos" "store" "library" "kubernetes" "zmq-store")
+  declare -a projects=("nixos" "agenix" "library" "kubernetes" "zmq-store")
 
   # Маппинг нестандартных веток (для остальных по умолчанию используется main)
   declare -A custom_branches=(

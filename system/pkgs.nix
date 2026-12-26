@@ -13,6 +13,10 @@
     enableSSHSupport = true;
   };
 
+  # Duplicate
+  #services.gnome.gcr-ssh-agent.enable = false;
+  #programs.ssh.startAgent = true;
+
   # Use for obsidian (and apple fonts)
   nixpkgs.config.allowUnfree = true;
 
@@ -67,6 +71,8 @@
     net-tools
     sshpass
     pass
+    passage
+    age
 
     # --- Development: Languages & Build Tools ---
     go
@@ -99,5 +105,6 @@
     libreoffice
     telegram-desktop
     google-chrome
+    vscodium
   ];
 }

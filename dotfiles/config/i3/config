@@ -121,7 +121,7 @@ bindsym $mod+e exec --no-startup-id $ror $ws2 Telegram telegramdesktop
 bindsym $mod+x exec --no-startup-id $ror $ws3 kitty
 bindsym $mod+d exec --no-startup-id $ror $ws4 obsidian
 bindsym $mod+4 exec --no-startup-id $ror $ws4 libreoffice
-bindsym $mod+1 exec --no-startup-id $ror $ws5 code
+bindsym $mod+1 exec --no-startup-id $ror $ws5 codium
 bindsym $mod+h exec --no-startup-id $ror $ws6 happ
 
 # move focused container to workspace
