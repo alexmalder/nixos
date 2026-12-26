@@ -134,69 +134,144 @@ commit() {
   git push -u origin ${branch}
 }
 
-sync_remotes() {
-  # Список проектов
-  declare -a projects=("nixos" "agenix" "library" "kubernetes" "zmq-store")
 
-  # Маппинг нестандартных веток (для остальных по умолчанию используется main)
-  declare -A custom_branches=(
-    ["kubernetes"]="release"
-  )
+sync_remotes() {
+  local gitea="git@git.homeserver.local:devopsfaith"
+  local workdir="$HOME/Infrastructure/git"
   local default_branch="main"
 
-  local github_prefix="git@github.com:alexmalder"
-  local gitea_prefix="git@git.homeserver.local:devopsfaith"
-  local workdir="$HOME/Infrastructure/git"
-  local gitea_origin="origin"
-  local github_origin="github"
+  # project branch [force]
+  local -a projects=(
+    "nixos main"
+    "agenix main"
+    "library main"
+    "kubernetes release force"
+    "zmq-store main"
+  )
 
-  for project in "${projects[@]}"; do
-    local repo_dir="$workdir/$project"
-    local branch="${custom_branches[$project]:-$default_branch}"
-    local action=""
-    local output=""
+  # Remote name -> URL prefix
+  declare -A mirrors=(
+    [github]="git@github.com:alexmalder"
+    [gitlab]="git@gitlab.com:devopsfaith"
+  )
+  local -a mirror_order=(github gitlab)
 
-    # 1. Pull или Clone из Gitea
-    if [[ -d "$repo_dir" ]]; then
-      action="pull"
-      
-      # Убеждаемся, что находимся на нужной ветке (на случай переключения с main на release)
-      git -C "$repo_dir" checkout "$branch" &>/dev/null || git -C "$repo_dir" checkout -b "$branch" "$gitea_origin/$branch" &>/dev/null
+  local project branch force repo remote url output
+  local ahead behind action
 
-      output=$(git -C "$repo_dir" pull "$gitea_origin" "$branch" 2>&1) || {
-        printf "[%-15s] ❌ Failed during %s (%s): %s\n" "$project" "$action" "$branch" "${output//$'\n'/ }"
-        continue
-      }
+  for entry in "${projects[@]}"; do
+    read -r project branch force <<< "$entry"
+    branch="${branch:-$default_branch}"
+    repo="$workdir/$project"
 
-      # Пропускаем, если изменений нет и нечего пушить в GitHub
-      if [[ "$output" == *"up to date"* ]] && [[ -z $(git -C "$repo_dir" log "$github_origin/$branch..$branch" 2>/dev/null) ]]; then
-        printf "[%-15s] ⚪ Skipped (%s is up to date)\n" "$project" "$branch"
+    printf '\n========== %s [%s] ==========\n' "$project" "$branch"
+
+    # 1. Clone or update from Gitea
+    if [[ ! -d "$repo/.git" ]]; then
+      action="clone"
+
+      if ! output=$(git clone -b "$branch" "$gitea/$project" "$repo" 2>&1); then
+        printf "[%-15s] ❌ Clone failed: %s\n" \
+          "$project" "$output"
         continue
       fi
     else
-      action="clone"
-      # Клонируем сразу нужную ветку (-b)
-      output=$(git clone -b "$branch" "$gitea_prefix/$project" "$repo_dir" 2>&1) || {
-        printf "[%-15s] ❌ Failed during %s (%s): %s\n" "$project" "$action" "$branch" "${output//$'\n'/ }"
+      action="pull"
+
+      git -C "$repo" checkout "$branch" &>/dev/null ||
+        git -C "$repo" checkout -b "$branch" "origin/$branch" &>/dev/null || {
+          printf "[%-15s] ❌ Checkout failed\n" "$project"
+          continue
+        }
+
+      if ! output=$(git -C "$repo" pull --ff-only origin "$branch" 2>&1); then
+        printf "[%-15s] ❌ Gitea pull failed: %s\n" \
+          "$project" "$output"
         continue
-      }
+      fi
     fi
 
-    # 2. Добавляем remote GitHub, если его еще нет
-    if ! git -C "$repo_dir" remote get-url "$github_origin" &>/dev/null; then
-      git -C "$repo_dir" remote add "$github_origin" "$github_prefix/$project" &>/dev/null
-    fi
+    printf "[%-15s] ✅ %s from Gitea\n" "$project" "$action"
 
-    # 3. Пушим целевую ветку в GitHub
-    output=$(git -C "$repo_dir" push -u "$github_origin" "$branch" 2>&1) || {
-      printf "[%-15s] ❌ Failed during push (%s): %s\n" "$project" "$branch" "${output//$'\n'/ }"
-      continue
-    }
+    # 2. Synchronize all mirrors
+    for remote in "${mirror_order[@]}"; do
+      url="${mirrors[$remote]}/$project.git"
 
-    # 4. Итоговый статус с указанием ветки
-    printf "[%-15s] ✅ Synced (%s [%s] -> github)\n" "$project" "$action" "$branch"
+      # Ensure remote exists and URL is correct
+      git -C "$repo" remote get-url "$remote" &>/dev/null &&
+        git -C "$repo" remote set-url "$remote" "$url" ||
+        git -C "$repo" remote add "$remote" "$url"
+
+      # Fetch current remote state
+      if ! output=$(git -C "$repo" fetch "$remote" 2>&1); then
+        printf "[%-15s] ❌ %s fetch failed: %s\n" \
+          "$project" "$remote" "$output"
+        continue
+      fi
+
+      # Calculate commits to push and commits on remote only
+      ahead=""
+      behind=""
+
+      if git -C "$repo" show-ref --verify --quiet \
+        "refs/remotes/$remote/$branch"; then
+
+        ahead=$(git -C "$repo" log --oneline \
+          "$remote/$branch..$branch")
+
+        behind=$(git -C "$repo" log --oneline \
+          "$branch..$remote/$branch")
+      else
+        ahead=$(git -C "$repo" log --oneline "$branch")
+      fi
+
+      # Preview
+      if [[ -z "$ahead" && -z "$behind" ]]; then
+        printf "[%-15s] ⚪ %s up to date\n" "$project" "$remote"
+        continue
+      fi
+
+      printf "\n[%-15s] → %s\n" "$project" "$remote"
+
+      if [[ -n "$ahead" ]]; then
+        printf "  📤 Commits to push:\n"
+        printf '%s\n' "$ahead" | sed 's/^/    /'
+      else
+        printf "  📤 No new commits\n"
+      fi
+
+      if [[ -n "$behind" ]]; then
+        printf "  ⚠️ Commits only on remote:\n"
+        printf '%s\n' "$behind" | sed 's/^/    /'
+      fi
+
+      # Skip push if nothing to send (unless force is requested)
+      if [[ -z "$ahead" && "$force" != "force" ]]; then
+        printf "[%-15s] ⚪ Nothing to push\n" "$project"
+        continue
+      fi
+
+      # 3. Push
+      if [[ "$force" == "force" ]]; then
+        output=$(git -C "$repo" push \
+          --force-with-lease "$remote" "$branch" 2>&1)
+      else
+        output=$(git -C "$repo" push \
+          "$remote" "$branch" 2>&1)
+      fi
+
+      if [[ $? -eq 0 ]]; then
+        printf "[%-15s] ✅ Pushed to %s\n" "$project" "$remote"
+      else
+        printf "[%-15s] ❌ Push to %s failed: %s\n" \
+          "$project" "$remote" "$output"
+      fi
+    done
   done
+
+  printf '\n========== Sync completed ==========\n'
 }
+
 
 passwords() {
   pass edit $(cd ${PASSWORD_STORE_DIR} && find . -type f ! -iname .gpg-id | grep gpg | sed 's/.gpg//g' | sed 's/\.\///g' | fzf)
