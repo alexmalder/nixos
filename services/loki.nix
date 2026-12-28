@@ -43,6 +43,17 @@
           directory = "${config.services.loki.dataDir}/chunks";
         };
       };
+
+      compactor = {
+        working_directory = "${config.services.loki.dataDir}/compactor";
+        compaction_interval = "10m";
+        retention_enabled = true;
+        delete_request_store = "filesystem";
+      };
+
+      limits_config = {
+        retention_period = "720h";
+      };
     };
   };
 }
