@@ -16,6 +16,7 @@ in {
     kubernetes
     kubernetes-helm
     cilium-cli
+    hubble
     argocd
     nerdctl
   ];
