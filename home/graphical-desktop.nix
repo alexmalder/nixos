@@ -44,13 +44,26 @@
         i3blocks
         dunst
         libnotify
-        thunar
         gthumb
         flat-remix-gtk
         orchis-theme
       ];
     };
   };
+
+  ## thunar config start
+  programs.thunar = {
+    enable = true;
+    plugins = with pkgs; [
+      thunar-volman
+    ];
+  };
+
+  programs.xfconf.enable = true;
+
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
+  ## thunar config end
 
   fonts.fontconfig = {
     enable = true;

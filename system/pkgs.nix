@@ -69,6 +69,7 @@
     dig
     nmap
     net-tools
+    tcpdump
     sshpass
     pass
     passage
@@ -99,6 +100,7 @@
 
     # --- GUI & Desktop Applications ---
     kitty
+    mpv
     qutebrowser
     obsidian
     picom
