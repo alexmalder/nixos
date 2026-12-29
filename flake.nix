@@ -9,10 +9,6 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    apple-fonts = {
-      url = "github:Lyndeno/apple-fonts.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     happ-cli = {
       url = "github:Tr0sT/happ-cli";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -30,12 +26,10 @@
     agenix, 
     happ-cli, 
     floorp, 
-    apple-fonts, 
     ... 
   }: {
     nixosConfigurations.devopsfaith-desktop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit apple-fonts; };
       modules = [
         ./configuration.nix
         home-manager.nixosModules.home-manager
