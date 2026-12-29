@@ -19,7 +19,7 @@ font pango:monospace 8
 # https://wiki.archlinux.org/index.php/XDG_Autostart
 exec --no-startup-id feh --bg-fill /etc/nixos/pics/purple-1.jpg
 exec --no-startup-id picom --config $HOME/.config/picom/picom.conf
-exec --no-startup-id imwheel -k
+#exec --no-startup-id imwheel -k
 exec --no-startup-id systemctl --user start polybar.service
 exec_always --no-startup-id killall -q dunst; dunst
 exec_always --no-startup-id xrandr --output HDMI-0 --mode 2560x1600
