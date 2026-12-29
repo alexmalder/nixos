@@ -62,20 +62,20 @@
 
       settings = {
         colors = {
-          bg = "#E6000000";
-          bg-alt = "#E60d0909";
-          sel-bg = "#3b1c1c";
-          fg = "#9E7878";
-          fg-bright = "#c4a3a3";
-          border = "#2e2020";
+            bg = "#E6000000";
+            bg-alt = "#E60d0c0b";
+            sel-bg = "#302321";
+            fg = "#77736b";
+            fg-bright = "#a6a69c";
+            border = "#292725";
 
-          red = "#9e3c3c";
-          br-red = "#bd5555";
-          green = "#6f8769";
-          yellow = "#9c8265";
-          blue = "#5a6f82";
-          cyan = "#5a8280";
-          muted = "#5e4747";
+            red = "#9c625d";
+            br-red = "#b87970";
+            green = "#74816b";
+            yellow = "#a08e70";
+            blue = "#617987";
+            cyan = "#778f89";
+            muted = "#595650";
         };
 
         "bar/main" = {
@@ -100,21 +100,22 @@
           font-0 = "IosevkaTerm Nerd Font Mono:size=15;2";
 
           modules-left = "i3";
-          modules-right = "cpu memory filesystem xkb pulseaudio date tray";
+          modules-right = "cpu memory filesystem inet xkb pulseaudio date tray";
 
         };
 
         "module/xkb" = {
           type = "custom/script";
+
           exec = "(${pkgs.xkb-switch}/bin/xkb-switch -p; ${pkgs.xkb-switch}/bin/xkb-switch -W) | ${pkgs.gawk}/bin/awk '{ print toupper($0); fflush(); }'";
           tail = true;
 
-          format = "<label>";
-          format-prefix = "KEY ";
-          format-prefix-foreground = "\${colors.green}";
+          format = "󰌌 <label>";
+
+          format-foreground = "\${colors.icon}";
 
           label = "%output%";
-          label-foreground = "\${colors.fg-bright}";
+          label-foreground = "\${colors.fg}";
 
           click-left = "${pkgs.xkb-switch}/bin/xkb-switch -n";
         };
@@ -145,20 +146,23 @@
           label-mode-foreground = "\${colors.fg-bright}";
         };
 
-        # cpu_usage
         "module/cpu" = {
           type = "internal/cpu";
           interval = 5;
-          format-prefix = "CPU ";
-          format-prefix-foreground = "\${colors.cyan}";
+
+          format-prefix = "󰻠 ";
+          format-prefix-foreground = "\${colors.icon}";
+
           label = "%percentage%%";
         };
 
         "module/memory" = {
           type = "internal/memory";
           interval = 5;
-          format-prefix = "RAM ";
-          format-prefix-foreground = "\${colors.blue}";
+
+          format-prefix = "󰍛 ";
+          format-prefix-foreground = "\${colors.icon}";
+
           label = "%gb_used%/%gb_total%";
         };
 
@@ -166,17 +170,41 @@
           type = "internal/fs";
           interval = 25;
           mount-0 = "/";
-          label-mounted = "%{F#6f8769}DISK%{F-} %free%";
+
+          label-mounted = "󰋊 %free%";
+          label-mounted-foreground = "\${colors.fg}";
+        };
+
+        "module/inet" = {
+          type = "internal/network";
+          interface = "wlp0s20f0u4";
+          interval = 2;
+
+          format-connected = "<ramp-signal> <label-connected>";
+          format-connected-foreground = "\${colors.icon}";
+
+          label-connected = "↓ %downspeed% ↑ %upspeed%";
+          label-connected-foreground = "\${colors.fg}";
+
+          format-disconnected = "󰖪";
+          format-disconnected-foreground = "\${colors.muted}";
+
+          ramp-signal-0 = "󰤟";
+          ramp-signal-1 = "󰤢";
+          ramp-signal-2 = "󰤥";
+          ramp-signal-3 = "󰤨";
         };
 
         "module/pulseaudio" = {
           type = "internal/pulseaudio";
-          format-volume = "<label-volume>";
-          format-volume-prefix = "VOL ";
-          format-volume-prefix-foreground = "\${colors.yellow}";
-          label-volume = "%percentage%%";
 
-          label-muted = "VOL muted (%percentage%%)";
+          format-volume = "󰕾 <label-volume>";
+          format-volume-foreground = "\${colors.icon}";
+
+          label-volume = "%percentage%%";
+          label-volume-foreground = "\${colors.fg}";
+
+          label-muted = "󰖁 muted";
           label-muted-foreground = "\${colors.muted}";
         };
 
@@ -185,8 +213,9 @@
           interval = 5;
           date = "%Y-%m-%d";
           time = "%H:%M";
+
           label = "%date% %time%";
-          label-foreground = "\${colors.fg-bright}";
+          label-foreground = "\${colors.fg}";
         };
 
         "module/tray" = {

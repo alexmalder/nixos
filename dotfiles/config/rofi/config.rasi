@@ -2,11 +2,11 @@
 
 * {
     bg:         #000000;
-    fg:         #666666;
-    fg-active:  #888888;
-    sel-bg:     #1a0808;
-    sel-fg:     #884444;
-    border-col: #222222;
+    fg:         #625f59;
+    fg-active:  #858078;
+    sel-bg:     #1c1716;
+    sel-fg:     #a17b74;
+    border-col: #292725;
 
     background-color: transparent;
     text-color:       @fg;

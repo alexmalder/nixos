@@ -21,12 +21,12 @@ in {
     nerdctl
   ];
 
-  # 2.1. Setup cert manager
+  # 2.1. Setup cert manager (by default easyCerts make 30-days expiration time)
   services.certmgr = {
     # Check every hour if certs need renewal
-    renewInterval = "1h";
-    # Start renewal attempts 30 days before expiry
-    validMin = "720h";
+    renewInterval = "24h";
+    # Start renewal attempts before expiry
+    validMin = "336h";
     # Prometheus metrics endpoint (optional)
     metricsPort = 9488;
     metricsAddress = "127.0.0.1";

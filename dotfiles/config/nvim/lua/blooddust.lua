@@ -1,3 +1,7 @@
+-- blooddust.lua
+-- Kanagawa Dragon palette with the restrained contrast of blooddust.
+-- UI structure, tab colors, and transparent floating windows are preserved.
+
 vim.cmd("hi clear")
 if vim.fn.exists("syntax_on") then
   vim.cmd("syntax reset")
@@ -8,36 +12,65 @@ vim.o.background = "dark"
 vim.g.colors_name = "blooddust"
 
 local c = {
-  bg        = "#000000",
-  fg        = "#9E7878",
-  cursor    = "#b54545",
-  cursor_fg = "#000000",
-  sel_bg    = "#3b1c1c",
-  sel_fg    = "#c4a3a3",
+  -- Kanagawa Dragon palette
+  bg          = "#000000", -- dragonBlack0
+  bg_alt      = "#000000", -- dragonBlack1
+  bg_soft     = "#000000", -- dragonBlack2
+  bg_panel    = "#000000", -- dragonBlack3
+  bg_raise    = "#000000", -- dragonBlack4
+  bg_visual   = "#000000", -- waveBlue1
+  bg_search   = "#000000", -- waveBlue2
 
-  -- base colors (0-15)
-  black     = "#171212", -- color0
-  red       = "#9e3c3c", -- color1
-  green     = "#6f8769", -- color2
-  yellow    = "#9c8265", -- color3
-  blue      = "#5a6f82", -- color4
-  magenta   = "#8c5a73", -- color5
-  cyan      = "#5a8280", -- color6
-  white     = "#9E7878", -- color7
+  fg          = "#a6a69c", -- dragonGray
+  fg_soft     = "#9e9b93", -- dragonGray2
+  fg_bright   = "#c5c9c5", -- dragonWhite
+  fg_dim      = "#625e5a", -- dragonBlack6
+  border      = "#393836", -- dragonBlack5
 
-  br_black  = "#5e4747", -- color8
-  br_red    = "#bd5555", -- color9
-  br_green  = "#8ba385", -- color10
-  br_yellow = "#b89d7e", -- color11
-  br_blue   = "#758ca1", -- color12
-  br_magenta= "#a8748e", -- color13
-  br_cyan   = "#759e9c", -- color14
-  br_white  = "#c4a3a3", -- color15
+  green         = "#858b7e",
+  green_bright  = "#929a8b",
 
-  -- advanced
-  bg_alt    = "#0d0909",
-  bg_float  = "#120d0d",
-  border    = "#2e2020",
+  yellow        = "#aaa18c",
+  yellow_bright = "#b9ad91",
+
+  blue          = "#78858a",
+  blue_bright   = "#879397",
+
+  magenta       = "#928b92",
+  violet        = "#858a96",
+
+  cyan          = "#899694",
+  teal          = "#8c929d",
+
+  orange        = "#a58b7e",
+  orange_alt    = "#a78c80",
+
+  ash           = "#737c73",
+  gray          = "#7a8382",
+
+  -- Selection/cursor accents stay within the Dragon palette.
+  cursor      = "#c4746e",
+  cursor_fg   = "#0d0c0c",
+  sel_bg      = "#223249",
+  sel_fg      = "#c5c9c5",
+
+  -- Terminal ANSI colors
+  black       = "#0d0c0c",
+  white       = "#c5c9c5",
+  br_black    = "#625e5a",
+  br_red      = "#e46876",
+  br_green    = "#87a987",
+  br_yellow   = "#e6c384",
+  br_blue     = "#8ba4b0",
+  br_magenta  = "#938aa9",
+  br_cyan     = "#7aa89f",
+  br_white    = "#c5c9c5",
+
+  -- Diff backgrounds
+  diff_add    = "#1b211a",
+  diff_change = "#211e18",
+  diff_delete = "#241716",
+  diff_text   = "#30251f",
 }
 
 local hl = function(group, opts)
@@ -46,15 +79,16 @@ end
 
 -- === UI ===
 hl("Normal",       { fg = c.fg, bg = c.bg })
+hl("NormalNC",     { fg = c.fg, bg = c.bg })
 hl("Cursor",       { fg = c.cursor_fg, bg = c.cursor })
 hl("CursorLine",   { bg = c.bg_alt })
 hl("CursorColumn", { bg = c.bg_alt })
-hl("ColorColumn",  { bg = c.black })
-hl("LineNr",       { fg = c.br_black })
-hl("CursorLineNr", { fg = c.br_red, bold = true })
+hl("ColorColumn",  { bg = c.bg_soft })
+hl("LineNr",       { fg = c.fg_dim })
+hl("CursorLineNr", { fg = c.red_bright, bold = true })
 hl("SignColumn",   { bg = c.bg })
-hl("FoldColumn",   { fg = c.br_black, bg = c.bg })
-hl("Folded",       { fg = c.br_black, bg = c.black })
+hl("FoldColumn",   { fg = c.fg_dim, bg = c.bg })
+hl("Folded",       { fg = c.fg_dim, bg = c.bg_soft })
 hl("VertSplit",    { fg = c.border, bg = c.bg })
 hl("WinSeparator", { fg = c.border, bg = c.bg })
 
@@ -62,171 +96,168 @@ hl("WinSeparator", { fg = c.border, bg = c.bg })
 hl("Visual",       { fg = c.sel_fg, bg = c.sel_bg })
 hl("VisualNOS",    { fg = c.sel_fg, bg = c.sel_bg })
 hl("Search",       { fg = c.bg, bg = c.yellow })
-hl("IncSearch",    { fg = c.bg, bg = c.br_red, bold = true })
-hl("CurSearch",    { fg = c.bg, bg = c.br_red, bold = true })
-hl("MatchParen",   { fg = c.br_white, bg = c.sel_bg, bold = true })
+hl("IncSearch",    { fg = c.bg, bg = c.red_bright, bold = true })
+hl("CurSearch",    { fg = c.bg, bg = c.red_bright, bold = true })
+hl("MatchParen",   { fg = c.fg_bright, bg = c.bg_raise, bold = true })
 
--- Pmenu without background
+-- Completion menu: transparent, like the original blooddust.
 hl("Pmenu",        { fg = c.fg, bg = "NONE" })
-hl("PmenuSel",     { fg = c.br_white, bg = "NONE", bold = true, underline = true })
+hl("PmenuSel",     { fg = c.fg_bright, bg = "NONE", bold = true, underline = true })
 hl("PmenuSbar",    { bg = "NONE" })
 hl("PmenuThumb",   { bg = "NONE" })
 
--- Statusline without background
+-- Statusline: deliberately not styled beyond the original transparent setup.
 hl("StatusLine",   { fg = c.fg, bg = "NONE" })
-hl("StatusLineNC", { fg = c.br_black, bg = "NONE" })
+hl("StatusLineNC", { fg = c.fg_dim, bg = "NONE" })
 
-hl("TabLine",      { fg = c.br_black, bg = c.bg_alt })
-hl("TabLineFill",  { bg = c.bg })
-hl("TabLineSel",   { fg = c.br_white, bg = c.sel_bg, bold = true })
+-- Tab colors intentionally remain exactly as in the original blooddust.
+hl("TabLine",      { fg = "#5e4747", bg = "#0d0909" })
+hl("TabLineFill",  { bg = "#000000" })
+hl("TabLineSel",   { fg = "#c4a3a3", bg = "#3b1c1c", bold = true })
 hl("WildMenu",     { fg = c.bg, bg = c.red })
 
 -- System messages
-hl("ErrorMsg",     { fg = c.br_red, bold = true })
-hl("WarningMsg",   { fg = c.br_yellow, bold = true })
+hl("ErrorMsg",     { fg = c.red_bright, bold = true })
+hl("WarningMsg",   { fg = c.yellow_bright, bold = true })
 hl("MoreMsg",      { fg = c.green })
 hl("ModeMsg",      { fg = c.fg, bold = true })
 hl("Question",     { fg = c.cyan })
-hl("Directory",    { fg = c.blue })
-hl("Title",        { fg = c.br_red, bold = true })
+hl("Directory",    { fg = c.blue_bright })
+hl("Title",        { fg = c.red_bright, bold = true })
 hl("NonText",      { fg = c.border })
 hl("SpecialKey",   { fg = c.border })
-hl("Whitespace",   { fg = c.black })
+hl("Whitespace",   { fg = c.bg_raise })
 
 -- === Base syntax ===
-hl("Comment",      { fg = c.br_black, italic = true })
-hl("Constant",     { fg = c.br_yellow })
+hl("Comment",      { fg = c.fg_dim, italic = true })
+hl("Constant",     { fg = c.orange })
 hl("String",       { fg = c.green })
-hl("Character",    { fg = c.br_green })
-hl("Number",       { fg = c.yellow })
-hl("Boolean",      { fg = c.br_yellow })
-hl("Float",        { fg = c.yellow })
+hl("Character",    { fg = c.green_bright })
+hl("Number",       { fg = c.magenta })
+hl("Boolean",      { fg = c.orange_alt })
+hl("Float",        { fg = c.magenta })
 
 hl("Identifier",   { fg = c.fg })
-hl("Function",     { fg = c.blue })
+hl("Function",     { fg = c.blue_bright })
 
-hl("Statement",    { fg = c.red })
-hl("Conditional",  { fg = c.red })
-hl("Repeat",       { fg = c.red })
-hl("Label",        { fg = c.br_red })
-hl("Operator",     { fg = c.br_white })
-hl("Keyword",      { fg = c.red })
-hl("Exception",    { fg = c.br_red })
+hl("Statement",    { fg = c.violet })
+hl("Conditional",  { fg = c.violet })
+hl("Repeat",       { fg = c.violet })
+hl("Label",        { fg = c.red })
+hl("Operator",     { fg = c.fg_soft })
+hl("Keyword",      { fg = c.violet })
+hl("Exception",    { fg = c.red_bright })
 
 hl("PreProc",      { fg = c.magenta })
 hl("Include",      { fg = c.magenta })
 hl("Define",       { fg = c.magenta })
-hl("Macro",        { fg = c.br_magenta })
+hl("Macro",        { fg = c.violet })
 hl("PreCondit",    { fg = c.magenta })
 
 hl("Type",         { fg = c.cyan })
-hl("StorageClass", { fg = c.magenta })
+hl("StorageClass", { fg = c.violet })
 hl("Structure",    { fg = c.cyan })
-hl("Typedef",      { fg = c.br_cyan })
+hl("Typedef",      { fg = c.teal })
 
-hl("Special",      { fg = c.br_cyan })
-hl("SpecialChar",  { fg = c.br_magenta })
+hl("Special",      { fg = c.teal })
+hl("SpecialChar",  { fg = c.orange_alt })
 hl("Tag",          { fg = c.red })
-hl("Delimiter",    { fg = c.br_black })
-hl("SpecialComment",{ fg = c.br_black, bold = true })
-hl("Debug",        { fg = c.br_red })
+hl("Delimiter",    { fg = c.fg_dim })
+hl("SpecialComment",{ fg = c.fg_dim, bold = true })
+hl("Debug",        { fg = c.red_bright })
 
 hl("Underlined",   { underline = true })
-hl("Ignore",       { fg = c.br_black })
-hl("Error",        { fg = c.br_red, undercurl = true })
-hl("Todo",         { fg = c.bg, bg = c.br_yellow, bold = true })
+hl("Ignore",       { fg = c.fg_dim })
+hl("Error",        { fg = c.red_bright, undercurl = true })
+hl("Todo",         { fg = c.bg, bg = c.yellow_bright, bold = true })
 
 -- === Diff ===
-hl("DiffAdd",      { fg = c.br_green, bg = "#141c13" })
-hl("DiffChange",   { fg = c.br_yellow, bg = "#1c1813" })
-hl("DiffDelete",   { fg = c.br_red, bg = "#1f1111" })
-hl("DiffText",     { fg = c.br_white, bg = "#2e2418", bold = true })
+hl("DiffAdd",      { fg = c.green_bright, bg = c.diff_add })
+hl("DiffChange",   { fg = c.yellow, bg = c.diff_change })
+hl("DiffDelete",   { fg = c.red, bg = c.diff_delete })
+hl("DiffText",     { fg = c.fg_bright, bg = c.diff_text, bold = true })
 
 -- === LSP and diagnostics ===
-hl("DiagnosticError", { fg = c.br_red })
-hl("DiagnosticWarn",  { fg = c.br_yellow })
-hl("DiagnosticInfo",  { fg = c.br_blue })
-hl("DiagnosticHint",  { fg = c.br_cyan })
-hl("DiagnosticOk",    { fg = c.br_green })
+hl("DiagnosticError", { fg = c.red_bright })
+hl("DiagnosticWarn",  { fg = c.yellow_bright })
+hl("DiagnosticInfo",  { fg = c.blue_bright })
+hl("DiagnosticHint",  { fg = c.cyan })
+hl("DiagnosticOk",    { fg = c.green_bright })
 
-hl("DiagnosticUnderlineError", { sp = c.br_red, undercurl = true })
-hl("DiagnosticUnderlineWarn",  { sp = c.br_yellow, undercurl = true })
-hl("DiagnosticUnderlineInfo",  { sp = c.br_blue, undercurl = true })
-hl("DiagnosticUnderlineHint",  { sp = c.br_cyan, undercurl = true })
+hl("DiagnosticUnderlineError", { sp = c.red_bright, undercurl = true })
+hl("DiagnosticUnderlineWarn",  { sp = c.yellow_bright, undercurl = true })
+hl("DiagnosticUnderlineInfo",  { sp = c.blue_bright, undercurl = true })
+hl("DiagnosticUnderlineHint",  { sp = c.cyan, undercurl = true })
 
 -- === Treesitter ===
 hl("@variable",           { fg = c.fg })
-hl("@variable.builtin",   { fg = c.br_magenta })
-hl("@variable.parameter", { fg = c.br_white })
+hl("@variable.builtin",   { fg = c.magenta })
+hl("@variable.parameter", { fg = c.fg_bright })
 hl("@variable.member",    { fg = c.fg })
 
 hl("@constant",           { link = "Constant" })
-hl("@constant.builtin",   { fg = c.br_yellow, bold = true })
+hl("@constant.builtin",   { fg = c.orange_alt, bold = true })
 
--- Modules and packages (context, fmt, os) based on main theme
 hl("@module",             { fg = c.fg })
 hl("@namespace",          { fg = c.fg })
 hl("@package",            { fg = c.fg })
 
 hl("@string",             { link = "String" })
-hl("@string.escape",      { fg = c.br_cyan })
-hl("@string.regex",       { fg = c.br_yellow })
+hl("@string.escape",      { fg = c.cyan })
+hl("@string.regex",       { fg = c.yellow })
 
--- Functions: 
--- func myFunc - c.blue
--- calls (Background()) — c.br_blue for low contrast
-hl("@function",           { fg = c.blue })
-hl("@function.builtin",   { fg = c.br_blue })
-hl("@function.call",      { fg = c.br_blue }) 
-hl("@method",             { fg = c.blue })
-hl("@method.call",        { fg = c.br_blue })
-hl("@constructor",        { fg = c.br_cyan })
+-- Definitions are clearer; calls remain slightly quieter.
+hl("@function",           { fg = c.blue_bright })
+hl("@function.builtin",   { fg = c.blue })
+hl("@function.call",      { fg = c.blue })
+hl("@method",             { fg = c.blue_bright })
+hl("@method.call",        { fg = c.blue })
+hl("@constructor",        { fg = c.cyan })
 
 hl("@keyword",            { link = "Keyword" })
 hl("@keyword.function",   { fg = c.magenta })
-hl("@keyword.return",     { fg = c.br_red })
-hl("@keyword.operator",   { fg = c.red })
+hl("@keyword.return",     { fg = c.red_bright })
+hl("@keyword.operator",   { fg = c.violet })
 
 hl("@type",               { link = "Type" })
-hl("@type.builtin",       { fg = c.br_cyan })
-hl("@property",           { fg = c.br_white })
+hl("@type.builtin",       { fg = c.teal })
+hl("@property",           { fg = c.fg_bright })
 hl("@attribute",          { fg = c.magenta })
 
-hl("@punctuation.delimiter", { fg = c.br_black })
+hl("@punctuation.delimiter", { fg = c.fg_dim })
 hl("@punctuation.bracket",   { fg = c.fg })
-hl("@punctuation.special",   { fg = c.br_red })
+hl("@punctuation.special",   { fg = c.red })
 
 hl("@tag",                { fg = c.red })
 hl("@tag.attribute",      { fg = c.yellow })
-hl("@tag.delimiter",      { fg = c.br_black })
+hl("@tag.delimiter",      { fg = c.fg_dim })
 
-hl("@markup.heading",     { fg = c.br_red, bold = true })
-hl("@markup.link",        { fg = c.br_blue, underline = true })
+hl("@markup.heading",     { fg = c.red_bright, bold = true })
+hl("@markup.link",        { fg = c.blue_bright, underline = true })
 hl("@markup.raw",         { fg = c.green })
-hl("@markup.list",        { fg = c.red })
+hl("@markup.list",        { fg = c.violet })
 
--- === Large pop-ups (LSP hover, signature help и т.д.) — without background
+-- === Floating windows ===
+-- Keep all popup backgrounds transparent.
 hl("NormalFloat",  { fg = c.fg, bg = "NONE" })
 hl("FloatBorder",  { fg = c.border, bg = "NONE" })
-hl("FloatTitle",   { fg = c.br_red, bg = "NONE", bold = true })
+hl("FloatTitle",   { fg = c.red_bright, bg = "NONE", bold = true })
 
--- lsp
+-- === LSP semantic tokens ===
+hl("@lsp.type.interface",       { fg = c.yellow })
+hl("@lsp.type.struct",          { fg = c.yellow })
+hl("@lsp.type.property",        { fg = c.green })
+hl("@lsp.type.function",        { fg = c.blue_bright })
+hl("@lsp.type.method",          { fg = c.blue_bright })
+hl("@lsp.type.namespace",       { fg = c.cyan })
+hl("@lsp.type.package",         { fg = c.cyan })
+hl("@lsp.mod.defaultLibrary",   { fg = c.fg })
+hl("@lsp.mod.deprecated",       { fg = c.red })
+hl("@lsp.type.variable",        { fg = c.fg })
+hl("@lsp.type.parameter",       { fg = c.orange })
+hl("@lsp.type.enumMember",      { fg = c.blue })
 
-hl("@lsp.type.interface", { fg = c.yellow })
-hl("@lsp.type.struct", { fg = c.yellow })
-hl("@lsp.type.property", { fg = c.green })
-hl("@lsp.type.function", { fg = c.blue })
-hl("@lsp.type.method", { fg = c.blue })
-hl("@lsp.type.namespace", { fg = c.cyan })
-hl("@lsp.type.package", { fg = c.cyan })
-hl("@lsp.mod.defaultLibrary", { fg = c.fg })
---hl("@lsp.mod.declaration", { style = "bold" })
-hl("@lsp.mod.deprecated", { fg = c.red })
-hl("@lsp.type.variable", { fg = c.fg })
-hl("@lsp.type.parameter", { fg = c.orange })
-hl("@lsp.type.enumMember", { fg = c.blue })
-
--- === Internal neovim terminal ===
+-- === Internal Neovim terminal ===
 vim.g.terminal_color_0  = c.black
 vim.g.terminal_color_1  = c.red
 vim.g.terminal_color_2  = c.green
@@ -243,3 +274,82 @@ vim.g.terminal_color_12 = c.br_blue
 vim.g.terminal_color_13 = c.br_magenta
 vim.g.terminal_color_14 = c.br_cyan
 vim.g.terminal_color_15 = c.br_white
+
+-- === Telescope ===
+
+-- Main windows: pure black background
+hl("TelescopeNormal", {
+  fg = c.fg,
+  bg = "#000000",
+})
+
+hl("TelescopeBorder", {
+  fg = c.border,
+  bg = "#000000",
+})
+
+-- Prompt
+hl("TelescopePromptNormal", {
+  fg = c.fg,
+  bg = "#000000",
+})
+
+hl("TelescopePromptBorder", {
+  fg = c.border,
+  bg = "#000000",
+})
+
+hl("TelescopePromptTitle", {
+  fg = c.fg_dim,
+  bg = "#000000",
+})
+
+-- Results
+hl("TelescopeResultsNormal", {
+  fg = c.fg,
+  bg = "#000000",
+})
+
+hl("TelescopeResultsBorder", {
+  fg = c.border,
+  bg = "#000000",
+})
+
+hl("TelescopeResultsTitle", {
+  fg = c.fg_dim,
+  bg = "#000000",
+})
+
+-- Preview
+hl("TelescopePreviewNormal", {
+  fg = c.fg,
+  bg = "#000000",
+})
+
+hl("TelescopePreviewBorder", {
+  fg = c.border,
+  bg = "#000000",
+})
+
+hl("TelescopePreviewTitle", {
+  fg = c.fg_dim,
+  bg = "#000000",
+})
+
+-- Active selection: dark gray
+hl("TelescopeSelection", {
+  fg = c.fg_bright,
+  bg = "#302e2c",
+  bold = true,
+})
+
+hl("TelescopeSelectionCaret", {
+  fg = c.fg_bright,
+  bg = "#302e2c",
+})
+
+-- Matching characters
+hl("TelescopeMatching", {
+  fg = c.yellow,
+  bold = true,
+})
