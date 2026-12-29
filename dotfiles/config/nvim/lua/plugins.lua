@@ -5,13 +5,13 @@ if not vim.loop.fs_stat(lazypath) then
     "clone",
     "--filter=blob:none",
     "https://github.com/folke/lazy.nvim.git",
-    "--branch=stable", -- latest stable release
+    "--branch=stable",
     lazypath,
   })
 end
 vim.opt.rtp:prepend(lazypath)
 
-vim.g.mapleader = " " -- Make sure to set `mapleader` before lazy so your mappings are correct
+vim.g.mapleader = " "
 
 require("lazy").setup({
   "nvim-mini/mini.completion",
@@ -19,13 +19,15 @@ require("lazy").setup({
   {
     "nvim-treesitter/nvim-treesitter",
     branch = "main",
-    lazy = false, -- Recommended by nvim-treesitter for reliable startup
+    lazy = false,
     build = ":TSUpdate",
   },
   {
     "neovim/nvim-lspconfig"
   },
-  "nvim-telescope/telescope.nvim",
+  {
+    "nvim-telescope/telescope.nvim",
+  },
   {
     "windwp/nvim-autopairs",
     config = function()
@@ -34,20 +36,6 @@ require("lazy").setup({
       }
     end
 
-  },
-  {
-    "stevearc/conform.nvim",
-    config = function()
-      require("conform").setup({
-        formatters_by_ft = {
-          markdown = { "prettier" },
-        },
-        format_on_save = {
-          timeout_ms = 500,
-          lsp_format = "fallback",
-        },
-      })
-    end,
   },
   {
     "lewis6991/gitsigns.nvim",
@@ -94,20 +82,28 @@ require("lazy").setup({
       }
     end,
   },
-  --{ 
-  --  'aveplen/ruscmd.nvim',
-  --  config = function()
-  --    require'ruscmd'.setup{}
-  --  end
-  --},
   {
     "alexmalder/yaml.nvim",
-    ft = { "yaml" }, -- optional
+    ft = { "yaml" },
     dependencies = {
-      "folke/snacks.nvim", -- optional
-      "nvim-telescope/telescope.nvim", -- optional
-      "ibhagwan/fzf-lua" -- optional
+      "folke/snacks.nvim",
+      "nvim-telescope/telescope.nvim",
+      "ibhagwan/fzf-lua"
     },
+  },
+  {
+    "stevearc/conform.nvim",
+    config = function()
+      require("conform").setup({
+        formatters_by_ft = {
+          markdown = { "prettier" },
+        },
+        format_on_save = {
+          timeout_ms = 500,
+          lsp_format = "fallback",
+        },
+      })
+    end,
   },
   {
     "folke/trouble.nvim",
@@ -130,17 +126,14 @@ require("lazy").setup({
   {
     'romgrk/barbar.nvim',
     dependencies = {
-      'lewis6991/gitsigns.nvim', -- OPTIONAL: for git status
-      'nvim-tree/nvim-web-devicons', -- OPTIONAL: for file icons
+      "lewis6991/gitsigns.nvim",
+      "nvim-tree/nvim-web-devicons",
     },
     init = function() vim.g.barbar_auto_setup = false end,
     opts = {
-      -- lazy.nvim will automatically call setup for you. put your options here, anything missing will use the default:
-      -- animation = true,
-      -- insert_at_start = true,
       -- …etc.
     },
-    version = '^1.0.0', -- optional: only update when a new 1.x version is released
+    --version = '^1.0.0',
   },
   {
     "Sang-it/reader.nvim",
@@ -153,19 +146,16 @@ require("lazy").setup({
     dependencies = {
       "nvim-lua/plenary.nvim",
       "MunifTanjim/nui.nvim",
-      "nvim-tree/nvim-web-devicons", -- optional, but recommended
+      "nvim-tree/nvim-web-devicons",
     },
-    lazy = false, -- neo-tree will lazily load itself
+    lazy = false,
   },
 
   {
       "alfaix/nvim-zoxide",
       dependencies = {"nvim-lua/plenary.nvim"},
       opts = {
-          -- will define Z[!], Zt[!], Zw[!] for :cd, :tcd, :lcd respectively 
-          -- set to false if you want to define different ones
           define_commands = true,
-          -- path to zoxide executable; by default must be in $PATH
           path = "zoxide",
       }
   },
@@ -173,23 +163,19 @@ require("lazy").setup({
   {
       "nvim-telescope/telescope.nvim",
       opts = {
-          -- your other telescope configuration is here
           extensions = {
-              -- you can put theme options here, e.g.
-              -- ["zoxide"] = require"telescope.themes".get_dropdown({})
-              -- not that require"telescope.themes" will likely need moving 
-              -- this to config() instead of opts depending on your lazy setup
               ["zoxide"] = {}
           }
       },
       config = function(_, opts)
-          -- other stuff, such as require"telescope".setup(opts)
-          -- you can skip this but tab completion for it won't be available 
-          -- until it's lazy-loaded
-          -- https://github.com/nvim-telescope/telescope.nvim?tab=readme-ov-file#extensions
           require"telescope".load_extension("zoxide")
       end
   },
-
   "hashivim/vim-terraform",
+  --{ 
+  --  'aveplen/ruscmd.nvim',
+  --  config = function()
+  --    require'ruscmd'.setup{}
+  --  end
+  --},
 })
