@@ -1,4 +1,5 @@
 { config, pkgs, ... }:
+
 {
   # Setup dotfiles via home-manager
   home-manager.users."alexmalder" = { pkgs, config, ... }: {
@@ -26,7 +27,6 @@
         source = ../dotfiles/config/tmux;
         recursive = true;
       };
-      "qutebrowser/config.py".source = ../dotfiles/config/qutebrowser/config.py;
       "kitty/kitty.conf".source = ../dotfiles/config/kitty/kitty.conf;
       "i3/config".source = ../dotfiles/config/i3/config;
       "rofi/config.rasi".source = ../dotfiles/config/rofi/config.rasi;

@@ -64,7 +64,9 @@
   };
 
   security.pki.certificateFiles = [ 
+    # old local certificate
     ./certs/homeserver.crt
+    # new local root
     ./certs/ca.crt
   ];
 

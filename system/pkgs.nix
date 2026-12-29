@@ -101,12 +101,10 @@
     # --- GUI & Desktop Applications ---
     kitty
     mpv
-    qutebrowser
     obsidian
     picom
     libreoffice
     telegram-desktop
     google-chrome
-    vscodium
   ];
 }
