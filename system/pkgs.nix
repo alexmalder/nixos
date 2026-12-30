@@ -106,5 +106,6 @@
     libreoffice
     telegram-desktop
     google-chrome
+    vscode
   ];
 }
