@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # For single-node setups with easyCerts
@@ -6,7 +11,8 @@ let
   kubeMasterIP = "192.168.0.90";
   kubeMasterHostname = "kubeapi.homeserver.local";
   kubeMasterAPIServerPort = 6443;
-in {
+in
+{
   # 1. Resolve the master hostname locally
   networking.extraHosts = "${kubeMasterIP} ${kubeMasterHostname}";
 
@@ -34,7 +40,10 @@ in {
 
   # 3. Enable vanilla Kubernetes services
   services.kubernetes = {
-    roles = [ "master" "node" ]; # Combines control plane and worker
+    roles = [
+      "master"
+      "node"
+    ]; # Combines control plane and worker
     masterAddress = kubeMasterHostname;
     apiserverAddress = "https://${kubeMasterHostname}:${toString kubeMasterAPIServerPort}";
     easyCerts = true;

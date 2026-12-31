@@ -1,4 +1,4 @@
-{ pkgs, apple-fonts, ... }:
+{ pkgs, ... }:
 
 {
   fonts.packages = with pkgs; [

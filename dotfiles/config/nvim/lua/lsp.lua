@@ -36,6 +36,7 @@ vim.lsp.enable({
   'pyright',
   'bashls',
   'gopls',
+  'nil_ls'
 })
 
 -- 5. Setup gopls

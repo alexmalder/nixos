@@ -5,7 +5,11 @@
     isNormalUser = true;
     description = "alexmalder";
     shell = pkgs.zsh;
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+    ];
   };
 
   # General user account not require password

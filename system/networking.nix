@@ -35,7 +35,7 @@
       80
       443
       # kubernetes
-      6443 
+      6443
       10250
       # loki
       3100
@@ -46,10 +46,10 @@
     ];
   };
 
-  networking.firewall.allowedUDPPorts = [ 
-    53 
+  networking.firewall.allowedUDPPorts = [
+    53
   ];
-  
+
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 }

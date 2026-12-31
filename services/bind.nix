@@ -28,8 +28,11 @@ in
   # Enable bind
   services.bind = {
     enable = true;
-    listenOn = [ "127.0.0.1" "192.168.0.90" ];
-    cacheNetworks = [ 
+    listenOn = [
+      "127.0.0.1"
+      "192.168.0.90"
+    ];
+    cacheNetworks = [
       "127.0.0.0/8"
       "192.168.0.0/24"
       "10.0.0.0/8" # Allow cilium pods
@@ -44,7 +47,7 @@ in
     zones."homeserver.local" = {
       master = true;
       file = homeserverZone;
-      allowQuery = [ 
+      allowQuery = [
         "127.0.0.0/8"
         "192.168.0.0/24"
         "10.0.0.0/8" # Allow cilium pods

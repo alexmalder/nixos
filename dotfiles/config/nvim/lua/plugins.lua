@@ -97,6 +97,8 @@ require("lazy").setup({
       require("conform").setup({
         formatters_by_ft = {
           markdown = { "prettier" },
+          nix = { "nixfmt" },
+          yaml = { "prettier" }, -- or yamlfmt
         },
         format_on_save = {
           timeout_ms = 500,

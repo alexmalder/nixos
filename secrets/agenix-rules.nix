@@ -3,5 +3,8 @@ let
   alexmalder = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFjhcuSI6HxgfCZ+F1rGIPsFt0AOf+MIgyhPssKXmOoA alexmalder@devopsfaith-desktop";
 in
 {
-  "homeserver.pem.age".publicKeys = [ admin alexmalder ];
+  "homeserver.pem.age".publicKeys = [
+    admin
+    alexmalder
+  ];
 }

@@ -19,31 +19,32 @@
     };
   };
 
-  outputs = { 
-    self, 
-    nixpkgs, 
-    home-manager, 
-    agenix, 
-    happ-cli, 
-    floorp, 
-    ... 
-  }: {
-    nixosConfigurations.devopsfaith-desktop = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      modules = [
-        ./configuration.nix
-        home-manager.nixosModules.home-manager
-        agenix.nixosModules.default
-        happ-cli.nixosModules.default
-        # packages
-        ({ pkgs, ... }: {
-          environment.systemPackages = [
-            floorp.packages.${pkgs.system}.default
-            agenix.packages.${pkgs.system}.default
-          ];
-        })
-      ];
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      agenix,
+      happ-cli,
+      floorp,
+      ...
+    }:
+    {
+      nixosConfigurations.devopsfaith-desktop = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./configuration.nix
+          home-manager.nixosModules.home-manager
+          agenix.nixosModules.default
+          happ-cli.nixosModules.default
+          # packages
+          ({ pkgs, ... }: {
+            environment.systemPackages = [
+              floorp.packages.${pkgs.system}.default
+              agenix.packages.${pkgs.system}.default
+            ];
+          })
+        ];
+      };
     };
-  };
 }
-

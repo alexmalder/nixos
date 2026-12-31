@@ -50,7 +50,10 @@
   };
 
   systemd.services.haproxy = {
-    after = [ "NetworkManager.service" "NetworkManager-wait-online.service" ];
+    after = [
+      "NetworkManager.service"
+      "NetworkManager-wait-online.service"
+    ];
     wants = [ "NetworkManager-wait-online.service" ];
   };
 }

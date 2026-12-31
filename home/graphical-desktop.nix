@@ -3,7 +3,7 @@
 {
   # Recommended so GTK/Firefox apps persist settings like dialog sizes
   programs.dconf.enable = true;
-  
+
   # Recommended for i3blocks to find scripts in /libexec
   environment.pathsToLink = [ "/libexec" ];
 
@@ -89,14 +89,14 @@
 
   environment.variables = {
     # Scales GTK 3/4 UI elements (use integer 1 or 2; 1 works well if Xft.dpi is 120-144)
-    GDK_SCALE = "1"; 
+    GDK_SCALE = "1";
     # Counter-scales GTK fonts so they don't double-scale with Xft.dpi
-    GDK_DPI_SCALE = "1.0"; 
+    GDK_DPI_SCALE = "1.0";
     # Scales Qt5 and Qt6 apps automatically based on Xft.dpi
     QT_AUTO_SCREEN_SCALE_FACTOR = "1";
     QT_ENABLE_HIGHDPI_SCALING = "1";
     QT_SCALE_FACTOR = "1.5";
     # Increases mouse cursor size (default is 24)
-    #XCURSOR_SIZE = "48"; 
+    #XCURSOR_SIZE = "48";
   };
 }

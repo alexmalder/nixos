@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   # 1. Enable the host OpenSSH server
@@ -44,5 +49,5 @@
     home = "/var/lib/gitea";
     shell = "${pkgs.bash}/bin/bash"; # Required for OpenSSH to execute git-shell commands
   };
-  users.groups.git = {};
+  users.groups.git = { };
 }

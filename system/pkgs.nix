@@ -51,6 +51,9 @@
     zoxide
     nix-search-cli
     nix-output-monitor
+    nil
+    nixfmt
+    yamlfmt
     xdotool
     xkb-switch
     smartmontools
@@ -106,6 +109,5 @@
     libreoffice
     telegram-desktop
     google-chrome
-    vscode
   ];
 }

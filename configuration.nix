@@ -5,30 +5,29 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ 
-      # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
 
-      ./system/limits.nix
-      ./system/networking.nix
-      ./system/periphery.nix
-      ./system/pkgs.nix
-      #./system/proxy.nix
-      ./system/user-account.nix
-      ./system/video.nix
+    ./system/limits.nix
+    ./system/networking.nix
+    ./system/periphery.nix
+    ./system/pkgs.nix
+    #./system/proxy.nix
+    ./system/user-account.nix
+    ./system/video.nix
 
-      ./home/fonts.nix
-      ./home/graphical-desktop.nix
-      ./home/home-manager.nix
-      
-      ./services/bind.nix
-      ./services/gitea.nix
-      ./services/haproxy.nix
-      ./services/kubernetes-single-node.nix
-      ./services/loki.nix
-      ./services/vector.nix
-    ];
+    ./home/fonts.nix
+    ./home/graphical-desktop.nix
+    ./home/home-manager.nix
+
+    ./services/bind.nix
+    ./services/gitea.nix
+    ./services/haproxy.nix
+    ./services/kubernetes-single-node.nix
+    ./services/loki.nix
+    ./services/vector.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -44,9 +43,9 @@
   system.stateVersion = "26.05";
 
   # Some features
-  nix.settings.experimental-features = [ 
-    "nix-command" 
-    "flakes" 
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
   ];
 
   # nix.settings = {
@@ -63,7 +62,7 @@
     ];
   };
 
-  security.pki.certificateFiles = [ 
+  security.pki.certificateFiles = [
     # old local certificate
     ./certs/homeserver.crt
     # new local root

@@ -46,7 +46,7 @@
           type = "remap";
           inputs = [ "prometheus_metrics" ];
           source = ''
-              .tags.instance = "devopsfaith-desktop"
+            .tags.instance = "devopsfaith-desktop"
           '';
         };
       };

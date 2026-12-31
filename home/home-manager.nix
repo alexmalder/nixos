@@ -62,20 +62,20 @@
 
       settings = {
         colors = {
-            bg = "#E6000000";
-            bg-alt = "#E60d0c0b";
-            sel-bg = "#302321";
-            fg = "#77736b";
-            fg-bright = "#a6a69c";
-            border = "#292725";
+          bg = "#E6000000";
+          bg-alt = "#E60d0c0b";
+          sel-bg = "#302321";
+          fg = "#77736b";
+          fg-bright = "#a6a69c";
+          border = "#292725";
 
-            red = "#9c625d";
-            br-red = "#b87970";
-            green = "#74816b";
-            yellow = "#a08e70";
-            blue = "#617987";
-            cyan = "#778f89";
-            muted = "#595650";
+          red = "#9c625d";
+          br-red = "#b87970";
+          green = "#74816b";
+          yellow = "#a08e70";
+          blue = "#617987";
+          cyan = "#778f89";
+          muted = "#595650";
         };
 
         "bar/main" = {
