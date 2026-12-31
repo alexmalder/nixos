@@ -55,11 +55,13 @@
     nixfmt
     yamlfmt
     xdotool
+    xclip
     xkb-switch
     smartmontools
     openssl
     imwheel
     inotify-tools
+    terraform
 
     # --- System Monitoring & Containers ---
     htop

@@ -70,17 +70,17 @@ bindsym $mod+v split v
 
 # change container layout (stacked, tabbed, toggle split)
 #bindsym $mod+Shift+s layout stacking
-bindsym $mod+t layout tabbed
+#bindsym $mod+t layout tabbed
 #bindsym $mod+Shift+e layout toggle split
 
 # toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
 
 # change focus between tiling / floating windows
-bindsym $mod+space focus mode_toggle
+#bindsym $mod+space focus mode_toggle
 
 # focus the parent container
-bindsym $mod+a focus parent
+#bindsym $mod+a focus parent
 
 # focus the child container
 #bindsym $mod+d focus child
@@ -89,10 +89,12 @@ bindsym $mod+a focus parent
 bindsym Control+space exec --no-startup-id xkb-switch -n
 
 # Define Workspaces
-set $ws1 " Term"
-set $ws2 "󰖟 Browser"
-set $ws3 "󰈙 Docs"
-set $ws4 " Telegram"
+set $ws_term      " Term"
+set $ws_web       "󰖟 Browser"
+set $ws_docs      "󰈙 Docs"
+set $ws_im        " Telegram"
+set $ws_chatgpt   "󰚩 ChatGPT"
+set $ws_gitea     "󰊢 Gitea"
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
@@ -101,26 +103,30 @@ bindsym $mod+Shift+r restart
 
 # Unified Run-or-Raise Bindings (Workspace + Default App)
 set $ror $HOME/.local/bin/run-or-raise.sh
-bindsym $mod+x exec --no-startup-id $ror $ws1 kitty
-bindsym $mod+w exec --no-startup-id $ror $ws2 floorp
-bindsym $mod+d exec --no-startup-id $ror $ws3 obsidian
-bindsym $mod+4 exec --no-startup-id $ror $ws3 libreoffice
-bindsym $mod+e exec --no-startup-id $ror $ws4 Telegram telegramdesktop
+bindsym $mod+x exec --no-startup-id $ror $ws_term    kitty
+bindsym $mod+w exec --no-startup-id $ror $ws_web     floorp
+bindsym $mod+d exec --no-startup-id $ror $ws_docs    obsidian
+bindsym $mod+4 exec --no-startup-id $ror $ws_docs    libreoffice
+bindsym $mod+e exec --no-startup-id $ror $ws_im      "systemd-run --scope --user -p CPUQuota=100% Telegram" telegramdesktop
+bindsym $mod+1 exec --no-startup-id $ror $ws_chatgpt "google-chrome --app=https://chatgpt.com --class=chatgpt" chatgpt
+bindsym $mod+2 exec --no-startup-id $ror $ws_gitea   "google-chrome --app=https://git.homeserver.local --class=gitea" gitea
+
+# obsidian clipper extension
+bindsym $mod+Shift+o exec --no-startup-id $HOME/.local/bin/open-obsidian-page-from-clipboard.sh
 
 # move focused container to workspace
-bindsym $mod+Shift+x move container to workspace $ws1
-bindsym $mod+Shift+w move container to workspace $ws2
-bindsym $mod+Shift+d move container to workspace $ws3
-bindsym $mod+Shift+e move container to workspace $ws4
+bindsym $mod+Shift+x move container to workspace $ws_term
+bindsym $mod+Shift+w move container to workspace $ws_web 
+bindsym $mod+Shift+d move container to workspace $ws_docs
+bindsym $mod+Shift+e move container to workspace $ws_im
 
 # Keep your existing window assignments
-assign [class="(?i)kitty"] $ws1
-assign [class="(?i)firefox"] $ws2
-assign [class="(?i)floorp"] $ws2
-assign [class="(?i)google-chrome"] $ws2
-assign [class="(?i)obsidian"] $ws3
-assign [class="(?i)libreoffice"] $ws3
-assign [class="(?i)telegramdesktop"] $ws4
+assign [class="(?i)kitty"] $ws_term
+assign [class="(?i)firefox"] $ws_web 
+assign [class="(?i)floorp"] $ws_web
+assign [class="(?i)obsidian"] $ws_docs
+assign [class="(?i)libreoffice"] $ws_docs
+assign [class="(?i)telegramdesktop"] $ws_im
 
 # resize window (you can also use the mouse for that)
 mode "resize" {
@@ -148,7 +154,7 @@ default_floating_border none
 bindsym $mod+r mode "resize"
 
 # start dmenu (a program launcher)
-bindsym $mod+2 exec --no-startup-id rofi -show drun
+bindsym $mod+f exec --no-startup-id rofi -show drun
 bindsym $mod+Tab exec rofi -show window
 
 # Window & Tab Colors

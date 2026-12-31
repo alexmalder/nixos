@@ -8,7 +8,7 @@
       enable = true;
       theme = {
         package = pkgs.orchis-theme;
-        name = "Orchis-Red-Dark";
+        name = "Flat-Remix-GTK-Grey-Darkest";
       };
       iconTheme = {
         package = pkgs.fluent-icon-theme;

@@ -99,6 +99,9 @@ require("lazy").setup({
           markdown = { "prettier" },
           nix = { "nixfmt" },
           yaml = { "prettier" }, -- or yamlfmt
+          terraform = { "terraform_fmt" },
+          tf = { "terraform_fmt" },
+          hcl = { "terraform_fmt" },
         },
         format_on_save = {
           timeout_ms = 500,

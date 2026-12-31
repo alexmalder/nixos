@@ -27,7 +27,7 @@
         greeters.gtk = {
           enable = true;
           extraConfig = ''
-            theme-name = Orchis-Red-Dark
+            theme-name = Flat-Remix-GTK-Grey-Darkest
             icon-theme-name = Fluent dark
           '';
         };
@@ -46,7 +46,6 @@
         libnotify
         gthumb
         flat-remix-gtk
-        orchis-theme
       ];
     };
   };
@@ -70,20 +69,22 @@
     antialias = true;
     hinting = {
       enable = true;
-      style = "slight"; # or "medium", "full"
+      style = "slight";
     };
     subpixel = {
-      rgba = "rgb"; # match your panel ("rgb", "bgr", "vrgb", "vbgr", or "none")
+      rgba = "rgb";
       lcdfilter = "default";
     };
     defaultFonts = {
-      sansSerif = [ "IosevkaTerm NFM" ];
+      #sansSerif = [ "IosevkaTerm NFM" ];
+      #monospace = [ "IosevkaTerm NFM" ];
+      #serif = [ "IosevkaTerm NFM" ];
+
+      sansSerif = [ "Roboto" ];
+      serif = [ "Roboto" ];
       monospace = [ "IosevkaTerm NFM" ];
-      serif = [ "IosevkaTerm NFM" ];
-      #sansSerif = [ "Noto Sans" ];
-      #serif = [ "Noto Serif" ];
-      #monospace = [ "Noto Sans Mono" ];
-      #emoji = [ "Noto Color Emoji" ];
+
+      emoji = [ "IosevkaTerm NFM" ];
     };
   };
 
